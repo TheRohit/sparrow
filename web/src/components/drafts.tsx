@@ -1,6 +1,6 @@
 import { Button } from '@ui-sdk/react/button'
 import { Collapsible, CollapsiblePanel, CollapsibleTrigger } from '@ui-sdk/react/collapsible'
-import { ChevronDownIcon, CopyIcon, RefreshCwIcon, ShrinkIcon, Trash2Icon } from 'lucide-react'
+import { ChevronDownIcon, CopyIcon, ImageDownIcon, RefreshCwIcon, ShrinkIcon, Trash2Icon } from 'lucide-react'
 import { type CSSProperties, type ReactNode, useEffect, useRef, useState } from 'react'
 
 import { Badge } from '@/components/dh/badge'
@@ -19,6 +19,7 @@ import {
   timeAgo,
   tweetLength,
 } from '@/lib/format'
+import { shareCard } from '@/lib/share-card'
 import type { Draft, Pending, Run } from '@/lib/types'
 
 export function RunView({
@@ -38,6 +39,7 @@ export function RunView({
   const dupes = duplicatesOf(run.drafts.map((d) => d.text))
   const n = run.drafts.length
   const title = run.spark || 'Your photo'
+  const before = run.spark || run.caption || ''
   const fold = foldPoint(title, 110, 50)
 
   return (
@@ -83,6 +85,7 @@ export function RunView({
             onRewrite={() => onRewrite(draft.id)}
             onShorten={() => onShorten(draft.id)}
             spent={spent}
+            onImage={before ? () => shareCard({ before, after: draft.text }) : undefined}
           />
         ))}
       </div>
@@ -168,6 +171,7 @@ function DraftCard({
   onRewrite,
   onShorten,
   spent,
+  onImage,
 }: {
   draft: Draft
   index: number
@@ -175,6 +179,8 @@ function DraftCard({
   onRewrite: () => Promise<void>
   onShorten: () => Promise<void>
   spent: boolean
+  /** Makes a before-and-after picture of this draft. */
+  onImage?: () => Promise<unknown>
 }) {
   const [copy, setCopy] = useState<CopyState>('idle')
   const [busy, setBusy] = useState<'rewrite' | 'shorten' | null>(null)
@@ -216,12 +222,27 @@ function DraftCard({
     >
       <div className="kl-draft-head">
         <Swap>{busy === 'rewrite' ? 'Rewriting…' : busy === 'shorten' ? 'Shortening…' : `Draft ${index + 1}`}</Swap>
-        <Badge>
-          <span className={over ? 'kl-over' : undefined}>
-            {over ? `${length - TWEET_LIMIT} over · ` : ''}
-            {length}/{TWEET_LIMIT}
-          </span>
-        </Badge>
+        <span className="kl-draft-meta">
+          {onImage && (
+            <IconButton
+              label="Save a before-and-after picture"
+              className="kl-ghost kl-ghost--plain kl-ghost--icon kl-draft-image"
+              onClick={async () => {
+                try {
+                  await onImage()
+                } catch {}
+              }}
+            >
+              <ImageDownIcon aria-hidden="true" />
+            </IconButton>
+          )}
+          <Badge>
+            <span className={over ? 'kl-over' : undefined}>
+              {over ? `${length - TWEET_LIMIT} over · ` : ''}
+              {length}/{TWEET_LIMIT}
+            </span>
+          </Badge>
+        </span>
       </div>
       <Fold at={fold} className="kl-draft-body">
         <p className="kl-draft-text">

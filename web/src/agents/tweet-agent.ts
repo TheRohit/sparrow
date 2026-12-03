@@ -234,8 +234,10 @@ export class TweetAgent extends Agent<Env, TweetAgentState> {
   private async take() {
     const visitor = (getCurrentAgent().connection?.state as { visitor?: string } | null)?.visitor
     if (!visitor) throw new Error('Reload the page and try again.')
+    if ((await this.quota(EVERYONE).spent()) >= (Number(this.env.BUDGET_USD) || 8))
+      throw new Error('Sparrow is out of writing for now. Thanks for trying it!')
     const now = Date.now()
-    const everyone = await this.quota(EVERYONE).take(now, Number(this.env.DAILY_LIMIT_ALL) || 300)
+    const everyone = await this.quota(EVERYONE).take(now, Number(this.env.DAILY_LIMIT_ALL) || 3000)
     if (!everyone.ok)
       throw new Error(`Sparrow has written all it can for today. Back ${untilReset(everyone.allowance, now)}.`)
     const result = await this.quota(visitor).take(now)
@@ -279,9 +281,10 @@ export class TweetAgent extends Agent<Env, TweetAgentState> {
   /* Raw token ids over /completions rather than chat, so the writer sees exactly the format it was
      trained on. Chat wraps the prompt differently and changes some drafts. */
   private async write(spark: string, temperature: number) {
+    const prompt = writerPrompt(tokenizer(), spark)
     const body = JSON.stringify({
       model: this.env.WRITER_MODEL,
-      prompt: writerPrompt(tokenizer(), spark),
+      prompt,
       temperature,
       max_tokens: 240,
       stop_token_ids: [WRITER_STOP],
@@ -301,13 +304,30 @@ export class TweetAgent extends Agent<Env, TweetAgentState> {
         continue
       }
       if (response.ok) {
-        const reply = (await response.json()) as { choices?: { text?: string }[] }
-        return readReply(reply.choices?.[0]?.text ?? '')
+        const reply = (await response.json()) as {
+          choices?: { text?: string }[]
+          usage?: { prompt_tokens?: number; completion_tokens?: number }
+        }
+        const raw = reply.choices?.[0]?.text ?? ''
+        await this.charge(
+          reply.usage?.prompt_tokens ?? prompt.length,
+          reply.usage?.completion_tokens ?? tokenizer().encode(raw).length,
+        )
+        return readReply(raw)
       }
       const detail = (await response.text()).slice(0, 200)
       const retry = response.status === 429 || response.status >= 500
       if (!retry || attempt === 2) throw new Error(`Tinker ${response.status}: ${detail}`)
       await backoff(attempt)
+    }
+  }
+
+  /* Counts what each writer call cost, so the budget stops Sparrow before the Tinker credit runs out. */
+  private async charge(prefill: number, sample: number) {
+    try {
+      await this.quota(EVERYONE).record(prefill, sample)
+    } catch (error) {
+      console.error('[sparrow] could not record spend:', error)
     }
   }
 

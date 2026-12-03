@@ -6,7 +6,7 @@
 </p>
 
 <p align="center"><b>Rough thought in. Real tweet out.</b><br>
-<a href="https://sparrow.rohitm.dev">sparrow.rohitm.dev</a></p>
+<a href="https://sparrow.rohitm.dev">sparrow.rohitm.dev</a> · <a href="https://github.com/TheRohit/sparrow">GitHub</a></p>
 
 ![Sparrow writing three drafts from one line about an onboarding launch](docs/screenshot.png)
 
@@ -43,13 +43,14 @@ spark or photo
 | Guard | Value |
 |---|---|
 | Per visitor | 10 actions a day (Write, Rewrite and Shorter each count), keyed by a SHA-256 of the IP, IPv6 per /64 |
-| Whole site | `DAILY_LIMIT_ALL` in `web/wrangler.jsonc`, 300 a day |
+| Whole site | `DAILY_LIMIT_ALL` in `web/wrangler.jsonc`, 3,000 a day |
+| Budget | `BUDGET_USD`, $8 in total. Every writer call adds its real token count, priced at Tinker's rates. Once it reaches $8, writing stops |
 | Photos | PNG, JPEG, WebP or GIF, up to 1.5 MB, served with `nosniff` and a sandbox CSP |
 | Notes | 3,000 characters |
 
 A failed write doesn't use up a turn. Counts reset at midnight UTC, and the page shows how many are left.
 
-Only the writer costs money. Captions and condensing use Inkling 2 Mini's free tier. A draft is about 185 tokens in and 30 out, roughly **$0.00004**. $10 of Tinker credit is around 230,000 drafts. At the 300-a-day cap that's about $0.05 a day with normal use, and at most about $0.67 a day if every action hits the worst case.
+Only the writer costs money: $0.15 per million tokens in and $0.50 per million out. Captions and condensing use Inkling 2 Mini's free tier. A draft is about 185 tokens in and 30 out, roughly **$0.00004**, so the $8 budget covers about 185,000 drafts. At the 3,000-a-day cap that's about $0.50 a day with normal use, and at most about $6.75 a day if every action hits the worst case. The budget is the hard stop either way.
 
 ## Layout
 
@@ -99,3 +100,4 @@ To rebuild the tokenizer data, run this from the repo root. It needs the `.venv`
 - Type: [Gabarito](https://fonts.google.com/specimen/Gabarito) and [Geist](https://vercel.com/font), SIL Open Font License.
 - Emoji: [Fluent Emoji](https://github.com/microsoft/fluentui-emoji) by Microsoft, MIT.
 - Components: [ui-sdk](https://ui-sdk.dev).
+- Hero design inspired by Raufan's [The Weekend Project](https://vibrant.design/feed/3778iq5-the-weekend-project-waitlist): the tappable highlighted words and the row of app icons.

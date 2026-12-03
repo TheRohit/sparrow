@@ -17,7 +17,8 @@
     { "tag": "v2", "new_sqlite_classes": ["Quota"] }
   ],
   "vars": {
-    "DAILY_LIMIT_ALL": "300",
+    "DAILY_LIMIT_ALL": "3000",
+    "BUDGET_USD": "8",
     "WRITER_MODEL": "tinker://308617e8-44c5-5063-904f-0153afe4f98f:train:0/sampler_weights/unbiased_writer_v5-rest-final",
     "VISION_MODEL": "thinkingmachines/Inkling-2-Mini:peft:65536:free",
     "TINKER_BASE_URL": "https://tinker.thinkingmachines.dev/services/tinker-prod/oai/api/v1"

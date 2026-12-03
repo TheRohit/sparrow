@@ -260,11 +260,11 @@ describe('daily allowance', () => {
 
   test('stays hidden until the count arrives, then shows what is left', () => {
     const { rerender } = render(<Page />)
-    const note = screen.getByText('10 left today')
-    expect(note.hasAttribute('data-known')).toBe(false)
+    const note = screen.getByText('10 left today').closest('.kl-left')
+    expect(note?.hasAttribute('data-known')).toBe(false)
 
     rerender(<Page allowance={{ left: 7, limit: 10, resetsAt: later }} />)
-    expect(screen.getByText('7 left today').hasAttribute('data-known')).toBe(true)
+    expect(screen.getByText('7 left today').closest('.kl-left')?.hasAttribute('data-known')).toBe(true)
   })
 
   test('with none left, nothing can be written until tomorrow', async () => {
@@ -694,5 +694,12 @@ describe('agents', () => {
     const allowed = await agent.act(clear)
     expect(allowed.ok, allowed.error?.message).toBe(true)
     expect(onClear).toHaveBeenCalledOnce()
+  })
+})
+
+describe('before-and-after picture', () => {
+  test('every draft offers one', () => {
+    render(<RunView run={RUNS[0]} onRewrite={async () => {}} onShorten={async () => {}} onDelete={async () => {}} />)
+    expect(screen.getAllByRole('button', { name: 'Save a before-and-after picture' })).toHaveLength(2)
   })
 })
