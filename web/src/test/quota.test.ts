@@ -1,0 +1,54 @@
+import { describe, expect, test } from 'vitest'
+
+import { allowanceOf, giveBack, leftNow, networkOf, spend, untilReset } from '@/lib/quota'
+
+const noon = Date.UTC(2026, 11, 3, 12)
+const tomorrow = Date.UTC(2026, 11, 4, 0, 30)
+
+describe('daily quota', () => {
+  test('counts each use and stops at the limit', () => {
+    let usage: ReturnType<typeof spend>['usage'] | undefined
+    for (let i = 0; i < 10; i++) {
+      const result = spend(usage, noon)
+      expect(result.ok).toBe(true)
+      expect(result.allowance.left).toBe(9 - i)
+      usage = result.usage
+    }
+    const blocked = spend(usage, noon)
+    expect(blocked).toMatchObject({ ok: false, usage: { used: 10 }, allowance: { left: 0 } })
+  })
+
+  test('starts fresh at UTC midnight', () => {
+    const full = { day: '2026-12-03', used: 10 }
+    expect(allowanceOf(full, noon)).toEqual({ left: 0, limit: 10, resetsAt: Date.UTC(2026, 11, 4) })
+    expect(spend(full, tomorrow)).toMatchObject({ ok: true, usage: { day: '2026-12-04', used: 1 } })
+  })
+
+  test('gives a failed use back, but never into a new day', () => {
+    const usage = { day: '2026-12-03', used: 4 }
+    expect(giveBack(usage, '2026-12-03', noon)).toEqual({ day: '2026-12-03', used: 3 })
+    expect(giveBack(usage, '2026-12-02', noon)).toBe(usage)
+    expect(giveBack(usage, '2026-12-03', tomorrow)).toBe(usage)
+    expect(giveBack({ day: '2026-12-03', used: 0 }, '2026-12-03', noon)).toEqual({ day: '2026-12-03', used: 0 })
+  })
+
+  test('says when more arrive', () => {
+    const allowance = allowanceOf({ day: '2026-12-03', used: 10 }, noon)
+    expect(untilReset(allowance, noon)).toBe('in 12 hours')
+    expect(untilReset(allowance, Date.UTC(2026, 11, 3, 23, 20))).toBe('within the hour')
+    expect(leftNow(allowance, tomorrow)).toBe(10)
+  })
+})
+
+describe('counting visitors', () => {
+  test('IPv4 addresses count one by one', () => {
+    expect(networkOf('203.0.113.7')).toBe('203.0.113.7')
+  })
+
+  test('IPv6 addresses count by their /64 block, however they are written', () => {
+    expect(networkOf('2001:db8:abcd:12:1:2:3:4')).toBe('2001:db8:abcd:12::/64')
+    expect(networkOf('2001:0DB8:abcd:0012:ffff::1')).toBe('2001:db8:abcd:12::/64')
+    expect(networkOf('2001:db8::1')).toBe('2001:db8:0:0::/64')
+    expect(networkOf('::1')).toBe('0:0:0:0::/64')
+  })
+})

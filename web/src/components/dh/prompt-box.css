@@ -1,0 +1,192 @@
+/* designs.here "prompt-box" — https://designs.here/designs/prompt-box/ (kept as given) */
+.dh-prompt {
+  --ink: var(--dh-fg, #171717);
+  --top: var(--dh-raised, #fff);
+  --well: var(--dh-well, #ededeb);
+  --soft: var(--dh-muted, #5c5c5c);
+  --faint: var(--dh-faint, #8a8a8a);
+  --hue: var(--dh-accent, #2563ff);
+  --rule: color-mix(in srgb, var(--ink) 9%, transparent);
+  --lift: 0 0 0 1px var(--rule), 0 1px 2px 0 rgb(0 0 0 / 0.1);
+  --ease: cubic-bezier(0.23, 1, 0.32, 1);
+  display: grid;
+  gap: 0.6em;
+  width: min(100%, 36em);
+  margin: 0;
+  padding: 0.85em 0.7em 0.7em;
+  border-radius: 1.15em;
+  background: var(--top);
+  color: var(--ink);
+  font-size: 0.9375em;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  box-shadow: 0 0 0 1px var(--rule), 0 1px 2px 0 rgb(0 0 0 / 0.08), 0 0.5em 0.75em -0.5em rgb(0 0 0 / 0.14);
+  transition: box-shadow 200ms var(--ease);
+}
+.dh-prompt:focus-within {
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--ink) 22%, transparent), 0 1px 2px 0 rgb(0 0 0 / 0.08), 0 0.75em 1em -0.5em rgb(0 0 0 / 0.18);
+}
+.dh-prompt textarea {
+  width: 100%;
+  min-height: 1.5em;
+  max-height: 9em;
+  padding: 0 0.45em;
+  border: 0;
+  outline: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  line-height: 1.5;
+  letter-spacing: inherit;
+  resize: none;
+  box-sizing: border-box;
+  field-sizing: content;
+}
+.dh-prompt textarea::placeholder {
+  color: var(--faint);
+}
+.dh-prompt-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
+}
+.dh-prompt button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4em;
+  height: 2.3em;
+  padding: 0 0.8em;
+  border: 0;
+  border-radius: 999px;
+  background: var(--top);
+  color: var(--soft);
+  font: inherit;
+  font-size: 0.875em;
+  letter-spacing: inherit;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: var(--lift);
+  transition: scale 150ms var(--ease), background 150ms var(--ease), color 150ms var(--ease), box-shadow 150ms var(--ease), opacity 150ms var(--ease);
+}
+.dh-prompt button:active {
+  scale: 0.96;
+}
+.dh-prompt button:focus-visible {
+  outline: 2px solid var(--faint);
+  outline-offset: 2px;
+}
+.dh-prompt svg {
+  flex: none;
+  width: 1.05em;
+  height: 1.05em;
+}
+.dh-prompt .dh-prompt-tool,
+.dh-prompt .dh-prompt-send {
+  width: 2.3em;
+  padding: 0;
+}
+.dh-prompt-chip[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--hue) 10%, var(--top));
+  color: color-mix(in srgb, var(--hue) 82%, var(--ink));
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--hue) 28%, transparent), 0 1px 2px 0 color-mix(in srgb, var(--hue) 18%, transparent);
+}
+.dh-prompt .dh-prompt-model {
+  margin-left: auto;
+  padding: 0 0.5em 0 0.8em;
+  background: none;
+  box-shadow: none;
+}
+.dh-prompt-model span {
+  display: inline-block;
+}
+.dh-prompt-model span.is-new {
+  animation: dh-prompt-in 300ms var(--ease);
+}
+@keyframes dh-prompt-in {
+  from {
+    opacity: 0;
+    filter: blur(3px);
+    translate: 0 0.3em;
+  }
+}
+.dh-prompt .dh-prompt-send {
+  position: relative;
+  background: var(--ink);
+  color: var(--top);
+  box-shadow: inset 0 1px 0 0 rgb(255 255 255 / 0.16), 0 0 0 1px var(--ink), 0 1px 2px 0 rgb(0 0 0 / 0.3);
+}
+.dh-prompt .dh-prompt-send:disabled {
+  background: var(--well);
+  color: var(--faint);
+  box-shadow: inset 0 1px 2px 0 rgb(0 0 0 / 0.06);
+  cursor: default;
+}
+.dh-prompt-send :is(svg, i) {
+  grid-area: 1 / 1;
+  transition: opacity 200ms var(--ease), scale 200ms var(--ease), filter 200ms var(--ease);
+}
+.dh-prompt-send {
+  display: inline-grid !important;
+}
+.dh-prompt-send i {
+  width: 0.7em;
+  height: 0.7em;
+  border-radius: 0.15em;
+  background: currentColor;
+}
+.dh-prompt-send i,
+.dh-prompt.is-busy .dh-prompt-send svg {
+  opacity: 0;
+  scale: 0.5;
+  filter: blur(3px);
+}
+.dh-prompt.is-busy .dh-prompt-send i {
+  opacity: 1;
+  scale: 1;
+  filter: none;
+}
+.dh-prompt.is-busy .dh-prompt-send::after {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border: 2px solid transparent;
+  border-top-color: var(--hue);
+  border-radius: 50%;
+  animation: dh-prompt-spin 800ms linear infinite;
+}
+@keyframes dh-prompt-spin {
+  to {
+    rotate: 1turn;
+  }
+}
+@media (hover: hover) {
+  .dh-prompt button:not(:disabled, .dh-prompt-send, [aria-pressed="true"]):hover {
+    background: color-mix(in srgb, var(--ink) 5%, var(--top));
+    color: var(--ink);
+  }
+  .dh-prompt .dh-prompt-send:not(:disabled):hover {
+    opacity: 0.88;
+  }
+}
+@media (pointer: coarse) {
+  .dh-prompt {
+    font-size: 1em;
+  }
+  .dh-prompt button {
+    height: 2.75em;
+  }
+  .dh-prompt .dh-prompt-tool,
+  .dh-prompt .dh-prompt-send {
+    width: 2.75em;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dh-prompt-model span.is-new,
+  .dh-prompt.is-busy .dh-prompt-send::after {
+    animation: none;
+  }
+  .dh-prompt-send :is(svg, i) {
+    transition: none;
+  }
+}

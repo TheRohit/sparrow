@@ -1,16 +1,22 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "kindling",
+  "name": "sparrow",
   "compatibility_date": "2025-09-02",
   "compatibility_flags": ["nodejs_compat"],
   "main": "src/server.ts",
   "durable_objects": {
-    "bindings": [{ "name": "TweetAgent", "class_name": "TweetAgent" }]
+    "bindings": [
+      { "name": "TweetAgent", "class_name": "TweetAgent" },
+      { "name": "Quota", "class_name": "Quota" }
+    ]
   },
-  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["TweetAgent"] }],
-  "r2_buckets": [{ "binding": "IMAGES", "bucket_name": "kindling-images" }],
+  "migrations": [
+    { "tag": "v1", "new_sqlite_classes": ["TweetAgent"] },
+    { "tag": "v2", "new_sqlite_classes": ["Quota"] }
+  ],
   "vars": {
-    "WRITER_MODEL": "tinker://480f3ca7-0631-533b-9ae8-adc357c500ed:train:0/sampler_weights/unbiased_writer_v5-rest-final",
+    "DAILY_LIMIT_ALL": "300",
+    "WRITER_MODEL": "tinker://308617e8-44c5-5063-904f-0153afe4f98f:train:0/sampler_weights/unbiased_writer_v5-rest-final",
     "VISION_MODEL": "thinkingmachines/Inkling-2-Mini:peft:65536:free",
     "TINKER_BASE_URL": "https://tinker.thinkingmachines.dev/services/tinker-prod/oai/api/v1"
   },

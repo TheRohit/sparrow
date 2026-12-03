@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useLayoutEffect, useState } from 'react'
 
 export type Theme = 'light' | 'dark'
 
@@ -12,9 +12,10 @@ function current(): Theme {
 }
 
 export function useTheme() {
-  const [theme, setThemeState] = useState<Theme>(current)
+  const [theme, setThemeState] = useState<Theme>('light')
 
-  useEffect(() => {
+  useLayoutEffect(() => {
+    setThemeState(current())
     const observer = new MutationObserver(() => setThemeState(current()))
     observer.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] })
     return () => observer.disconnect()
