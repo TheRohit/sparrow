@@ -1,0 +1,505 @@
+[
+  {
+    "draft": "The Context window is the prompt is the code is the wiki is the training set",
+    "prompt": "Context and training set.",
+    "expected": {
+      "score": 0.0,
+      "violations": ["coherence:is_the_chain"]
+    }
+  },
+  {
+    "draft": "You can route claude, codex, gemini, grok, fine tuned lores etc.",
+    "prompt": "Route Claude, Codex, Gemini, Grok, and fine-tuned LoRAs.",
+    "expected": {
+      "score": 0.0,
+      "violations": ["coherence:typo_lores"]
+    }
+  },
+  {
+    "draft": "It runs 1000 times faster than a frontier model and better than SOTA.",
+    "prompt": "Runs faster than a frontier model at close to $0.",
+    "expected": {
+      "score": 0.0,
+      "violations": ["invented_model:SOTA", "invented_num:1000 times"]
+    }
+  },
+  {
+    "draft": "One team of 10 high agency people can outship 60 people 5x.",
+    "prompt": "A team of 8 to 12 people outships 60 people.",
+    "expected": {
+      "score": 0.0,
+      "violations": ["invented_num:10", "invented_num:5x"]
+    }
+  },
+  {
+    "draft": "Then wait 3 months to give your AI an environment.",
+    "prompt": "Teams stall for months before giving agents an environment.",
+    "expected": {
+      "score": 0.0,
+      "violations": ["invented_num:3"]
+    }
+  },
+  {
+    "draft": "Read the full post at https://paulgraham.com/jessica.html",
+    "prompt": "Short note about founder hiring.",
+    "expected": {
+      "score": 0.0,
+      "violations": ["invented_url:https://paulgraham.com/jessica.html"]
+    }
+  },
+  {
+    "draft": "people want you to believe that @[agent] is amazing",
+    "prompt": "Talk about coding agents.",
+    "expected": {
+      "score": 0.0,
+      "violations": ["slop:placeholder"]
+    }
+  },
+  {
+    "draft": "Here is the entire system step by step:",
+    "prompt": "Explain the 4 steps.",
+    "expected": {
+      "score": 0.0,
+      "violations": ["coherence:dangling_colon"]
+    }
+  },
+  {
+    "draft": "Not because they work harder. Because they wait less.",
+    "prompt": "Small teams wait less.",
+    "expected": {
+      "score": 0.0,
+      "violations": ["antithesis:not_because_because"]
+    }
+  },
+  {
+    "draft": "The fix isn't more seats. It's a shared agent harness.",
+    "prompt": "Use a shared agent harness.",
+    "expected": {
+      "score": 0.0,
+      "violations": ["antithesis:isnt_x_its_y"]
+    }
+  },
+  {
+    "draft": "This is great #AI",
+    "prompt": "Great AI.",
+    "expected": {
+      "score": 0.0,
+      "violations": ["too_short", "slop:hashtag"]
+    }
+  },
+  {
+    "draft": "The #1 model on a general leaderboard can still lose on your actual traffic.\n\nBuild a 50-example eval from your own real production edge cases and past corrections. In 10 minutes you will learn more than from any public benchmark.",
+    "prompt": "Public leaderboard #1 model vs 50-example eval from real production edge cases and past corrections in 10 minutes.",
+    "expected": {
+      "score": 1.0,
+      "violations": []
+    }
+  },
+  {
+    "draft": "4 ways teams keep internal docs accurate for agents:\n\n1. Capture updates inside daily work\n2. Store plain markdown in git with role permissions\n3. Turn repeated corrections into durable rules\n4. Run automated nightly staleness checks",
+    "prompt": "4 steps: 1) capture updates in daily work, 2) plain markdown in git with role permissions, 3) repeated corrections into rules, 4) nightly staleness checks.",
+    "expected": {
+      "score": 1.0,
+      "violations": []
+    }
+  },
+  {
+    "draft": "The #1 reason multi-agent demos fail in production is that you built 12 specialized agents before you built a deterministic verifier.\n\nA single agent + clear unit tests, screenshots, or real outcomes beats a swarm of agents with no way to check its work.",
+    "prompt": "multi-agent demos fail because people build 12 agents before one basic test",
+    "expected": {
+      "score": 0.0,
+      "violations": ["copywriter:num1_reason"]
+    }
+  },
+  {
+    "draft": "What if you could get scoped permissions, injected secrets, and customer-owned cloud storage on day 1?",
+    "prompt": "give agents scoped permissions on day 1",
+    "expected": {
+      "score": 0.0,
+      "violations": ["copywriter:what_if_pitch"]
+    }
+  },
+  {
+    "draft": "Here's how teams are keeping their internal docs accurate so their AI agents actually stay useful:\n1. capture\n2. git",
+    "prompt": "how teams keep docs accurate for agents",
+    "expected": {
+      "score": 0.0,
+      "violations": ["copywriter:heres_how_why"]
+    }
+  },
+  {
+    "draft": "The highest-bookmark launch posts all have one thing in common: real numbers.",
+    "prompt": "best launch posts show real numbers",
+    "expected": {
+      "score": 0.0,
+      "violations": ["copywriter:one_thing_in_common"]
+    }
+  },
+  {
+    "draft": "half the multi-agent demos i see are 12 agents talking to each other with zero tests. one agent that can actually run a check beats all of them",
+    "prompt": "multi-agent demos fail because people build 12 agents before one basic test",
+    "expected": {
+      "score": 1.0,
+      "violations": []
+    }
+  },
+  {
+    "draft": "people keep building 12-agent swarms before they even have a test that tells one agent if it messed up",
+    "prompt": "12-agent swarms without a basic test",
+    "expected": {
+      "score": 1.0,
+      "violations": []
+    }
+  },
+  {
+    "draft": "Why? Because every workflow dies in a tab. Put marketing, ops, etc. with shared files, etc.",
+    "prompt": "50 seats only 3 build workflows",
+    "expected": {
+      "score": 0.0,
+      "violations": ["ai_crutch:why_because_qa", "ai_crutch:double_etc"]
+    }
+  },
+  {
+    "draft": "After shipping a system, here's how to do it:\n1. git\n2. rules",
+    "prompt": "keep internal docs fresh",
+    "expected": {
+      "score": 0.0,
+      "violations": ["ai_crutch:heres_how_to_do_it"]
+    }
+  },
+  {
+    "draft": "Fix: put marketing and ops in one harness.",
+    "prompt": "shared agent harness",
+    "expected": {
+      "score": 0.0,
+      "violations": ["ai_crutch:label_colon_line"]
+    }
+  },
+  {
+    "draft": "One agent that can verify its own work > a swarm of multi-agents.",
+    "prompt": "1 agent with test vs 12-agent swarm",
+    "expected": {
+      "score": 0.0,
+      "violations": ["ai_crutch:swarm_of_multi_agents"]
+    }
+  },
+  {
+    "draft": "Small model + your own data is still underrated.",
+    "prompt": "3.4B model trained on 45 screenshots",
+    "expected": {
+      "score": 0.0,
+      "violations": ["ai_crutch:still_underrated_closer"]
+    }
+  },
+  {
+    "draft": "That's it. That's the whole playbook.",
+    "prompt": "technical launch posts",
+    "expected": {
+      "score": 0.0,
+      "violations": ["ai_crutch:thats_it_closer"]
+    }
+  },
+  {
+    "draft": "Swapping models is a config change, not a migration.",
+    "prompt": "multi-model orchestration",
+    "expected": {
+      "score": 0.0,
+      "violations": ["ai_crutch:not_a_closer"]
+    }
+  },
+  {
+    "draft": "this is the most insane advice i've ever heard\n\ni can build a 50 question eval from my own real bugs in 10 minutes",
+    "prompt": "50 example eval in 10 min vs leaderboards",
+    "expected": {
+      "score": 1.0,
+      "violations": []
+    }
+  },
+  {
+    "draft": "half the multi-agent demos i see are 12 agents talking to each other with zero tests. one agent with a real check beats all of them",
+    "prompt": "12 agents vs 1 agent with a basic test",
+    "expected": {
+      "score": 1.0,
+      "violations": []
+    }
+  },
+  {
+    "draft": "Is this all you got on Claude Code?\n\n$500 credit and you only burned $5 and under 1000 tokens",
+    "prompt": "This over Claude Code? $500 credit burned $5, less than 1000 tokens.",
+    "expected": {
+      "score": 1.0,
+      "violations": []
+    }
+  },
+  {
+    "draft": "How does Claude Code spend $500 of my credit for $5 and use less than 1000 tokens?",
+    "prompt": "Why use this over Claude Code? $500 weekly credits, 3-4 messages, $5 burnt.",
+    "expected": {
+      "score": 0.0,
+      "violations": ["invented_num:1000"]
+    }
+  },
+  {
+    "draft": "$500 gone, $5 left, under 1,000 tokens and under 5 messages.\nNot using Claude Code for this?",
+    "prompt": "$500, $5 gone, under 1,000 tokens and under 5 messages: why not Claude Code?",
+    "expected": {
+      "score": 0.0,
+      "violations": ["invented_num:1,000"]
+    }
+  },
+  {
+    "draft": "I tried the $500/week credit thing\n\nI couldn't get my Roku app to update\n\nIt did less than Claude Code\n\nI used up $5 in under 1000 tokens\n\nWhat is this for?",
+    "prompt": "Tried this $500 weekly credit thing — can't update my Roku app, does less than Claude Code, burned $5 in under 1000 tokens. What's it for?",
+    "expected": {
+      "score": 1.0,
+      "violations": []
+    }
+  },
+  {
+    "draft": "I got $500 credits to try it out! It absolutely could not update my Roku app and said it was too limited to be useful for something like Claude Code. It also immediately ate $5 worth of my credits in less than 1000 tokens. What is this even for? I really do not understand who this is for at all, honestly.",
+    "prompt": "After a $500 credit, it couldn't update my Roku app, said it's limited vs Claude Code, burned $5 in under 1000 tokens. What's it for?",
+    "expected": {
+      "score": 1.0,
+      "violations": []
+    }
+  },
+  {
+    "draft": "Shipped a new onboarding flow yesterday. Signups are up 30% this week.",
+    "prompt": "shipped the new onboarding flow, signups up 30% in a week",
+    "expected": {
+      "score": 1.0,
+      "violations": []
+    }
+  },
+  {
+    "draft": "shipped new onboarding flow\nsignups are up 45% in a week, 3x what we hoped",
+    "prompt": "shipped the new onboarding flow, signups up 30% in a week",
+    "expected": {
+      "score": 0.0,
+      "violations": ["invented_num:45%", "invented_num:3x"]
+    }
+  },
+  {
+    "draft": "dark mode is live. your eyes can thank me later",
+    "prompt": "shipped dark mode today",
+    "expected": {
+      "score": 1.0,
+      "violations": []
+    }
+  },
+  {
+    "draft": "cloud bill went from $400 to $12 after moving to one vps",
+    "prompt": "our bill dropped to $12",
+    "expected": {
+      "score": 0.0,
+      "violations": ["invented_num:$400"]
+    }
+  },
+  {
+    "draft": "We moved off Opus 4.8 and onto GPT-5 last week and @levelsio was right, check sparrow.dev",
+    "prompt": "we switched models last week",
+    "expected": {
+      "score": 0.0,
+      "violations": [
+        "invented_handle:@levelsio",
+        "invented_url:sparrow.dev",
+        "invented_model:Opus 4.8",
+        "invented_model:GPT-5",
+        "invented_num:4.8",
+        "invented_num:5"
+      ]
+    }
+  },
+  {
+    "draft": "\"we ran out of croissants before 9am again in our tiny bakery\"",
+    "prompt": "our tiny bakery sold out of croissants before 9am again",
+    "expected": {
+      "score": 0.0,
+      "violations": ["wrapped_in_quotes"]
+    }
+  },
+  {
+    "draft": "It's not about the money, it's about the principle of the thing really",
+    "prompt": "burned money on a tool",
+    "expected": {
+      "score": 0.0,
+      "violations": ["antithesis:not_x_its_y", "antithesis:not_about_x_about_y", "antithesis:not_x_comma_its_y"]
+    }
+  },
+  {
+    "draft": "Less talking, more shipping. Stop planning forever, start building today.",
+    "prompt": "ship more",
+    "expected": {
+      "score": 0.0,
+      "violations": ["antithesis:less_x_more_y", "antithesis:stop_x_start_y"]
+    }
+  },
+  {
+    "draft": "Here's a draft: shipping beats planning every single time",
+    "prompt": "ship more",
+    "expected": {
+      "score": 0.0,
+      "violations": ["slop:meta_preamble"]
+    }
+  },
+  {
+    "draft": "Sure! shipping beats planning every single time, and I mean it",
+    "prompt": "ship more",
+    "expected": {
+      "score": 0.0,
+      "violations": ["slop:meta_preamble"]
+    }
+  },
+  {
+    "draft": "🚨 big news 👇 we shipped the thing everyone asked for",
+    "prompt": "we shipped the requested feature",
+    "expected": {
+      "score": 0.0,
+      "violations": ["slop:emoji_spam"]
+    }
+  },
+  {
+    "draft": "𝗕𝗶𝗴 𝗻𝗲𝘄𝘀: we shipped the thing everyone asked for today",
+    "prompt": "we shipped the requested feature",
+    "expected": {
+      "score": 0.0,
+      "violations": ["slop:unicode_math"]
+    }
+  },
+  {
+    "draft": "Let that sink in. We grew the team from three to twelve people",
+    "prompt": "team grew from three to twelve people",
+    "expected": {
+      "score": 0.0,
+      "violations": ["copywriter:let_that_sink"]
+    }
+  },
+  {
+    "draft": "The truth is most startups don't need kubernetes, one vps goes far",
+    "prompt": "hot take: most startups dont need kubernetes, one vps goes far",
+    "expected": {
+      "score": 0.0,
+      "violations": ["copywriter:the_secret_is"]
+    }
+  },
+  {
+    "draft": "Our café served 120 crêpes today, the queue went around the block",
+    "prompt": "café sold 120 crêpes",
+    "expected": {
+      "score": 1.0,
+      "violations": []
+    }
+  },
+  {
+    "draft": "Naïve question: why do 2 of our 3 builds take 45 minutes",
+    "prompt": "builds are slow",
+    "expected": {
+      "score": 0.0,
+      "violations": ["invented_num:3", "invented_num:45"]
+    }
+  },
+  {
+    "draft": "Learned more from one bad launch than from three good ones. Took 2 years to see it.",
+    "prompt": "learned more from one bad launch than from three good ones",
+    "expected": {
+      "score": 0.0,
+      "violations": ["invented_num:2"]
+    }
+  },
+  {
+    "draft": "the the onboarding flow is finally done and it shows",
+    "prompt": "onboarding flow done",
+    "expected": {
+      "score": 0.0,
+      "violations": ["coherence:dup_word:the"]
+    }
+  },
+  {
+    "draft": "The game changer here is how seamlessly it all fits together, honestly",
+    "prompt": "it fits together",
+    "expected": {
+      "score": 0.0,
+      "violations": ["slop:ai_buzzword"]
+    }
+  },
+  {
+    "draft": "Wrote 1. the plan\n2. the code\n3. the tests\nand it all shipped by friday",
+    "prompt": "plan code tests shipped friday",
+    "expected": {
+      "score": 1.0,
+      "violations": []
+    }
+  },
+  {
+    "draft": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+    "prompt": "long",
+    "expected": {
+      "score": 0.5,
+      "violations": ["too_long", "wall_of_text"]
+    }
+  },
+  {
+    "draft": "a reminder that a reminder that a reminder that a reminder that a reminder that a reminder that a reminder that a reminder that a reminder that a reminder that a reminder that a reminder that a reminder that a reminder that a reminder that a reminder that a reminder that a reminder that a reminder that a reminder that a reminder that a reminder that a reminder that a reminder that a reminder that a reminder that a reminder that a reminder that a reminder that a reminder that ",
+    "prompt": "reminder",
+    "expected": {
+      "score": 0.0,
+      "violations": ["coherence:repeat_3gram:a reminder that", "wall_of_text"]
+    }
+  },
+  {
+    "draft": "We cut costs 50% and saved $2.5k in a month, 10x better than last year",
+    "prompt": "cut costs 50% saved $2.5k",
+    "expected": {
+      "score": 0.0,
+      "violations": ["invented_num:10x"]
+    }
+  },
+  {
+    "draft": "We cut costs by 50 percent and saved 2.5k dollars in a month",
+    "prompt": "cut costs 50% saved $2.5k",
+    "expected": {
+      "score": 1.0,
+      "violations": []
+    }
+  },
+  {
+    "draft": "Here is how we did it:",
+    "prompt": "how we did it",
+    "expected": {
+      "score": 0.0,
+      "violations": ["too_short", "copywriter:heres_how_why", "coherence:dangling_colon"]
+    }
+  },
+  {
+    "draft": "Our LoRA beat the base model, the lores were tiny though",
+    "prompt": "trained a LoRA",
+    "expected": {
+      "score": 0.0,
+      "violations": ["coherence:typo_lores"]
+    }
+  },
+  {
+    "draft": "one agnet ran the whole kernal build overnight with no help",
+    "prompt": "agent ran the kernel build",
+    "expected": {
+      "score": 0.0,
+      "violations": ["coherence:typo_agnets", "coherence:typo_kernal"]
+    }
+  },
+  {
+    "draft": "is still underrated. is a tool, not a toy.",
+    "prompt": "tools",
+    "expected": {
+      "score": 0.0,
+      "violations": ["ai_crutch:not_a_closer"]
+    }
+  },
+  {
+    "draft": "tl;dr: tests first, agents second, demos never",
+    "prompt": "tests before agents",
+    "expected": {
+      "score": 0.0,
+      "violations": ["ai_crutch:label_colon_line"]
+    }
+  }
+]

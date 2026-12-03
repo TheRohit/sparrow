@@ -1,7 +1,5 @@
-import { HeadContent, Scripts, createRootRoute } from '@tanstack/react-router'
+import { createRootRoute, HeadContent, Scripts } from '@tanstack/react-router'
 
-import { Toaster } from '@/components/ui/sonner'
-import { TooltipProvider } from '@/components/ui/tooltip'
 import { themeScript } from '@/lib/theme'
 import appCss from '../styles.css?url'
 
@@ -10,13 +8,21 @@ export const Route = createRootRoute({
     meta: [
       { charSet: 'utf-8' },
       { name: 'viewport', content: 'width=device-width, initial-scale=1' },
-      { title: 'Kindling' },
+      { title: 'Sparrow' },
       {
         name: 'description',
-        content: 'Half a thought in, a few tweets out. Drafts from a small model trained on real tweets.',
+        content:
+          'Rough thought in, real tweet out. Turn half a thought or a photo into tweet drafts that sound like you on a good day.',
       },
     ],
-    links: [{ rel: 'stylesheet', href: appCss }],
+    links: [
+      { rel: 'preload', href: '/fonts/Gabarito-latin.woff2', as: 'font', type: 'font/woff2', crossOrigin: 'anonymous' },
+      { rel: 'preload', href: '/fonts/Geist-latin.woff2', as: 'font', type: 'font/woff2', crossOrigin: 'anonymous' },
+      { rel: 'stylesheet', href: appCss },
+      { rel: 'icon', href: '/icon.svg', type: 'image/svg+xml' },
+      { rel: 'icon', href: '/favicon-32.png', type: 'image/png', sizes: '32x32' },
+      { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' },
+    ],
   }),
   shellComponent: RootDocument,
 })
@@ -29,9 +35,8 @@ function RootDocument({ children }: { children: React.ReactNode }) {
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <HeadContent />
       </head>
-      <body className="antialiased">
-        <TooltipProvider delayDuration={300}>{children}</TooltipProvider>
-        <Toaster position="bottom-center" />
+      <body>
+        {children}
         <Scripts />
       </body>
     </html>

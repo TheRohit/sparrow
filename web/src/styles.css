@@ -1,228 +1,1856 @@
 @layer ui-sdk;
 @import "tailwindcss";
-@import "tw-animate-css";
-@import "shadcn/tailwind.css";
 @import "@fontsource-variable/geist-mono";
 
-/* Allo by Josh Puckett, SIL OFL 1.1 (public/fonts/Allo-OFL.txt). Variable: wght 100-900, opsz 9-32, ROND 0-100. Latin subset. */
+/* Gabarito (display) and Geist (text), both SIL OFL 1.1 (public/fonts/*-OFL.txt). Variable weight, Latin subset. */
 @font-face {
-    font-family: "Allo";
-    src: url("/fonts/Allo-latin.woff2") format("woff2-variations"), url("/fonts/Allo-latin.woff2") format("woff2");
-    font-weight: 100 900;
-    font-style: oblique 0deg 10deg;
-    font-display: swap;
+	font-family: "Gabarito";
+	src: url("/fonts/Gabarito-latin.woff2") format("woff2");
+	font-weight: 400 900;
+	font-display: swap;
+}
+@font-face {
+	font-family: "Geist";
+	src: url("/fonts/Geist-latin.woff2") format("woff2");
+	font-weight: 100 900;
+	font-display: swap;
 }
 
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-    --font-sans: 'Allo', ui-sans-serif, system-ui, sans-serif;
-    --font-serif: var(--font-sans);
-    --font-mono: 'Geist Mono Variable', ui-monospace, monospace;
-    --font-heading: var(--font-sans);
-    --color-ember: var(--ember);
-    --color-ember-ink: var(--ember-ink);
-    --color-bench: var(--bench);
-    --color-rule: var(--rule);
-    --animate-ink: ink 1.6s ease-in-out infinite;
-    --animate-rise: rise 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-    --animate-glow: glow 1.8s ease-in-out infinite;
-    --animate-sweep: sweep 1.4s ease-in-out infinite;
-    --color-sidebar-ring: var(--sidebar-ring);
-    --color-sidebar-border: var(--sidebar-border);
-    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-    --color-sidebar-accent: var(--sidebar-accent);
-    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-    --color-sidebar-primary: var(--sidebar-primary);
-    --color-sidebar-foreground: var(--sidebar-foreground);
-    --color-sidebar: var(--sidebar);
-    --color-chart-5: var(--chart-5);
-    --color-chart-4: var(--chart-4);
-    --color-chart-3: var(--chart-3);
-    --color-chart-2: var(--chart-2);
-    --color-chart-1: var(--chart-1);
-    --color-ring: var(--ring);
-    --color-input: var(--input);
-    --color-border: var(--border);
-    --color-destructive: var(--destructive);
-    --color-accent-foreground: var(--accent-foreground);
-    --color-accent: var(--accent);
-    --color-muted-foreground: var(--muted-foreground);
-    --color-muted: var(--muted);
-    --color-secondary-foreground: var(--secondary-foreground);
-    --color-secondary: var(--secondary);
-    --color-primary-foreground: var(--primary-foreground);
-    --color-primary: var(--primary);
-    --color-popover-foreground: var(--popover-foreground);
-    --color-popover: var(--popover);
-    --color-card-foreground: var(--card-foreground);
-    --color-card: var(--card);
-    --color-foreground: var(--foreground);
-    --color-background: var(--background);
-    --radius-sm: calc(var(--radius) * 0.6);
-    --radius-md: calc(var(--radius) * 0.8);
-    --radius-lg: var(--radius);
-    --radius-xl: calc(var(--radius) * 1.4);
-    --radius-2xl: calc(var(--radius) * 1.8);
-    --radius-3xl: calc(var(--radius) * 2.2);
-    --radius-4xl: calc(var(--radius) * 2.6);
+	--font-sans: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+	--font-display: "Gabarito", ui-rounded, system-ui, sans-serif;
+	--font-mono: "Geist Mono Variable", ui-monospace, monospace;
 }
 
-/* Paper, ink and one ember. Neutrals carry a little warmth so the page reads as stock, not screen. */
+/* Warm paper: cream page, white cards, warm near-black ink. Every dh-* design reads these. */
 :root {
-    --background: oklch(0.985 0.005 85);
-    --bench: oklch(0.955 0.009 82);
-    --foreground: oklch(0.2 0.012 60);
-    --card: oklch(0.995 0.003 85);
-    --card-foreground: oklch(0.2 0.012 60);
-    --popover: oklch(0.995 0.003 85);
-    --popover-foreground: oklch(0.2 0.012 60);
-    --primary: oklch(0.22 0.012 60);
-    --primary-foreground: oklch(0.975 0.008 85);
-    --secondary: oklch(0.93 0.01 82);
-    --secondary-foreground: oklch(0.22 0.012 60);
-    --muted: oklch(0.93 0.01 82);
-    --muted-foreground: oklch(0.44 0.015 60);
-    --accent: oklch(0.93 0.01 82);
-    --accent-foreground: oklch(0.22 0.012 60);
-    --destructive: oklch(0.52 0.21 27);
-    --border: oklch(0.86 0.012 80);
-    --rule: oklch(0.2 0.012 60 / 14%);
-    --input: oklch(0.62 0.015 70);
-    --ring: oklch(0.6 0.2 38);
-    --ember: oklch(0.62 0.2 38);
-    --ember-ink: oklch(0.5 0.18 36);
-    --chart-1: oklch(0.87 0 0);
-    --chart-2: oklch(0.556 0 0);
-    --chart-3: oklch(0.439 0 0);
-    --chart-4: oklch(0.371 0 0);
-    --chart-5: oklch(0.269 0 0);
-    --radius: 0.5rem;
-    --sidebar: var(--bench);
-    --sidebar-foreground: var(--foreground);
-    --sidebar-primary: var(--primary);
-    --sidebar-primary-foreground: var(--primary-foreground);
-    --sidebar-accent: var(--accent);
-    --sidebar-accent-foreground: var(--accent-foreground);
-    --sidebar-border: var(--border);
-    --sidebar-ring: var(--ring);
+	--dh-accent: #17150f;
+	--dh-on-accent: #fbfaf7;
+	--dh-fg: #17150f;
+	--dh-bg: #fbfaf7;
+	--dh-muted: #6f6a60;
+	--dh-faint: #8b867c;
+	--dh-well: #f2f0ea;
+	--dh-raised: #fff;
+	--dh-edge: rgb(23 21 15 / 0.16);
+	/* Highlighter yellow for words you can tap; ember stays for the flame and small accents. */
+	--kl-marker: #ffc629;
+	--kl-marker-ink: #17150f;
+	--kl-ember: #e8541a;
+	--kl-ease: cubic-bezier(0.23, 1, 0.32, 1);
+	/* Push buttons: a quick press, then a slightly overshooting release. */
+	--kl-spring: cubic-bezier(0.22, 1.32, 0.36, 1);
+	--kl-press: cubic-bezier(0.215, 0.61, 0.355, 1);
+	--kl-shade: rgb(23 21 15 / 0.35);
+	--kl-rule: rgb(23 21 15 / 0.08);
+	/* Type scale. The hero headline is the only size outside it. */
+	--kl-text-title: 20px;
+	--kl-text-lead: 17px;
+	--kl-text-body: 16px;
+	--kl-text-ui: 14px;
+	--kl-text-meta: 13px;
+	--kl-text-micro: 12px;
+	/* One column for the hero, composer, results and footer; spacing in steps of 4. */
+	--kl-col: 620px;
+	--kl-wide: 1180px;
+	--kl-pad: 20px;
+	--kl-gap: 12px;
+	--kl-section: 48px;
+	--kl-lift: 0 0 0 1px var(--kl-rule), 0 1px 2px rgb(23 21 15 / 0.04), 0 8px 24px -12px rgb(23 21 15 / 0.14);
 }
-
 .dark {
-    --background: oklch(0.185 0.006 60);
-    --bench: oklch(0.155 0.006 60);
-    --foreground: oklch(0.93 0.012 85);
-    --card: oklch(0.215 0.007 60);
-    --card-foreground: oklch(0.93 0.012 85);
-    --popover: oklch(0.235 0.008 60);
-    --popover-foreground: oklch(0.93 0.012 85);
-    --primary: oklch(0.93 0.012 85);
-    --primary-foreground: oklch(0.2 0.012 60);
-    --secondary: oklch(0.27 0.008 60);
-    --secondary-foreground: oklch(0.93 0.012 85);
-    --muted: oklch(0.27 0.008 60);
-    --muted-foreground: oklch(0.72 0.014 80);
-    --accent: oklch(0.27 0.008 60);
-    --accent-foreground: oklch(0.93 0.012 85);
-    --destructive: oklch(0.72 0.18 24);
-    --border: oklch(0.93 0.012 85 / 13%);
-    --rule: oklch(0.93 0.012 85 / 13%);
-    --input: oklch(0.93 0.012 85 / 38%);
-    --ring: oklch(0.72 0.17 45);
-    --ember: oklch(0.7 0.18 42);
-    --ember-ink: oklch(0.78 0.15 50);
+	--dh-accent: #f4f1ea;
+	--dh-on-accent: #15130f;
+	--dh-fg: #f4f1ea;
+	--dh-bg: #15130f;
+	--dh-muted: #b0a99c;
+	--dh-faint: #8a8478;
+	--dh-well: #25221c;
+	--dh-raised: #1e1c17;
+	--dh-edge: rgb(244 241 234 / 0.16);
+	--kl-marker: #f2b705;
+	--kl-ember: #ff7a3d;
+	--kl-rule: rgb(244 241 234 / 0.09);
+	--kl-shade: rgb(23 21 15 / 0.14);
+	--kl-lift: 0 0 0 1px var(--kl-rule), 0 1px 2px rgb(23 21 15 / 0.4), 0 8px 24px -12px rgb(23 21 15 / 0.6);
 }
 
 @layer base {
-    * {
-        @apply border-border outline-ring/50;
-    }
-    html {
-        @apply font-sans;
-        -webkit-text-size-adjust: 100%;
-    }
-    body {
-        @apply bg-background text-foreground;
-        font-optical-sizing: auto;
-    }
-    button:not(:disabled),
-    [role="button"]:not(:disabled) {
-        cursor: pointer;
-    }
-    ::selection {
-        background: color-mix(in oklch, var(--ember) 28%, transparent);
-    }
+	html {
+		scrollbar-gutter: stable;
+		font-family: var(--font-sans);
+		-webkit-text-size-adjust: 100%;
+		background: var(--dh-bg);
+		color: var(--dh-fg);
+	}
+	body {
+		background: var(--dh-bg);
+		color: var(--dh-fg);
+		-webkit-font-smoothing: antialiased;
+		-moz-osx-font-smoothing: grayscale;
+	}
+	::selection {
+		background: color-mix(in srgb, var(--kl-marker) 55%, transparent);
+		color: var(--dh-fg);
+	}
 }
 
-@utility eyebrow {
-    font-family: var(--font-mono);
-    font-size: 0.6875rem;
-    line-height: 1rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+/* ---------- Sparrow layout ---------- */
+
+.kl-app {
+	position: relative;
+	isolation: isolate;
+	min-height: 100dvh;
+	overflow-x: clip;
+	background: var(--dh-bg);
+	color: var(--dh-fg);
 }
 
-/* The bench: a cutting-mat dot grid under the composer. */
-@utility bench-grid {
-    background-color: var(--bench);
-    background-image: radial-gradient(color-mix(in oklch, var(--rule) 60%, transparent) 1px, transparent 1px);
-    background-size: 18px 18px;
-    background-position: -1px -1px;
+.kl-nav {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	max-width: calc(var(--kl-wide) + 2 * var(--kl-pad));
+	margin: 0 auto;
+	padding: 20px var(--kl-pad);
+}
+.kl-brand {
+	display: inline-flex;
+	align-items: center;
+	gap: 10px;
+	margin-right: auto;
+	color: inherit;
+	font-family: var(--font-display);
+	font-size: 19px;
+	font-weight: 700;
+	letter-spacing: -0.02em;
+	text-decoration: none;
+	border-radius: 8px;
+}
+.kl-brand:focus-visible,
+.kl-navbtn:focus-visible {
+	outline: 2px solid var(--dh-fg);
+	outline-offset: 2px;
+}
+.kl-mark {
+	display: block;
+	width: 30px;
+	height: 30px;
+	rotate: -4deg;
+	filter: drop-shadow(0 1px 1.5px rgb(23 21 15 / 0.25));
+}
+.kl-navbtn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 6px;
+	height: 36px;
+	padding: 0 14px;
+	border: 0;
+	border-radius: 999px;
+	background: var(--dh-well);
+	color: var(--dh-fg);
+	font: inherit;
+	font-size: var(--kl-text-ui);
+	font-weight: 500;
+	cursor: pointer;
+	transition:
+		background 150ms var(--kl-ease),
+		scale 150ms var(--kl-ease);
+}
+.kl-navbtn:active {
+	scale: 0.96;
+}
+.kl-navbtn svg {
+	width: 16px;
+	height: 16px;
+}
+.kl-navbtn--icon {
+	width: 36px;
+	padding: 0;
+}
+.dark .kl-when-light,
+html:not(.dark) .kl-when-dark {
+	display: none;
+}
+@media (hover: hover) {
+	.kl-navbtn:hover {
+		background: color-mix(in srgb, var(--dh-fg) 8%, var(--dh-well));
+	}
 }
 
-@utility ink-line {
-    height: 0.7em;
-    border-radius: 2px;
-    background: linear-gradient(
-        90deg,
-        var(--muted) 0%,
-        color-mix(in oklch, var(--ember) 30%, var(--muted)) 50%,
-        var(--muted) 100%
-    );
-    background-size: 220% 100%;
-    animation: var(--animate-ink);
+/* Tall enough that the footer starts below the fold: drafts arriving from history then push
+   it further off screen instead of moving it in view, which a tall window would count as a shift. */
+.kl-main {
+	max-width: calc(var(--kl-wide) + 2 * var(--kl-pad));
+	min-height: 100lvh;
+	margin: 0 auto;
+	padding: 8px var(--kl-pad) 72px;
 }
 
-@keyframes ink {
-    from {
-        background-position: 110% 0;
-    }
-    to {
-        background-position: -110% 0;
-    }
+/* ---------- Hero ---------- */
+
+.kl-hero {
+	padding: 24px 0 40px;
+	text-align: center;
+}
+.kl-stickers {
+	position: relative;
+	display: flex;
+	align-items: flex-end;
+	justify-content: center;
+	gap: 12px;
+	height: 116px;
+	margin-bottom: 28px;
+}
+.kl-sticker {
+	--c: #fff;
+	display: grid;
+	place-items: center;
+	width: 58px;
+	height: 58px;
+	border: 3px solid #fff;
+	border-radius: 16px;
+	background:
+		linear-gradient(160deg, rgb(255 255 255 / 0.28), transparent 55%),
+		var(--c);
+	box-shadow:
+		inset 0 0 0 1px rgb(23 21 15 / 0.06),
+		0 0 0 1px rgb(23 21 15 / 0.07),
+		0 6px 14px -6px rgb(23 21 15 / 0.28),
+		0 2px 4px rgb(23 21 15 / 0.06);
+	padding: 0;
+	font: inherit;
+	cursor: pointer;
+	-webkit-tap-highlight-color: transparent;
+	rotate: var(--r, 0deg);
+	translate: 0 var(--y, 0);
+	animation: kl-sticker-in 520ms var(--kl-spring) calc(var(--i, 0) * 45ms) both;
+	transition:
+		rotate 360ms var(--kl-spring),
+		translate 360ms var(--kl-spring);
+}
+.kl-sticker img {
+	width: 66%;
+	height: 66%;
+	object-fit: contain;
+	pointer-events: none;
+	user-select: none;
+	filter: drop-shadow(0 2px 2px rgb(23 21 15 / 0.18));
+}
+@keyframes kl-sticker-in {
+	from {
+		opacity: 0;
+		scale: 0.6;
+	}
+}
+@media (hover: hover) {
+	.kl-sticker:not(.kl-sticker--you):hover {
+		rotate: 0deg;
+		translate: 0 calc(var(--y, 0px) - 4px);
+	}
+}
+.kl-sticker:not(.kl-sticker--you):active {
+	scale: 0.92;
+	transition:
+		rotate 360ms var(--kl-spring),
+		translate 360ms var(--kl-spring),
+		scale 90ms var(--kl-ease);
+}
+.kl-sticker:not(.kl-sticker--you):focus-visible {
+	outline: 2px solid var(--dh-fg);
+	outline-offset: 3px;
+}
+.kl-sticker--you {
+	position: relative;
+	width: 80px;
+	height: 80px;
+	margin-inline: 6px;
+	border: 0;
+	border-radius: 22px;
+	background: var(--kl-marker);
+	color: var(--kl-marker-ink);
+	cursor: pointer;
+	box-shadow:
+		inset 0 0 0 2.5px var(--kl-marker-ink),
+		3px 3px 0 var(--kl-marker-ink);
+	translate: 0 -24px;
+}
+.kl-sticker--you img {
+	width: 60%;
+	height: 60%;
+	transition: rotate 420ms var(--kl-spring);
+}
+.kl-sticker--you:active {
+	translate: 2px -22px;
+	box-shadow:
+		inset 0 0 0 2.5px var(--kl-marker-ink),
+		1px 1px 0 var(--kl-marker-ink);
+	transition-duration: 110ms;
+}
+@media (hover: hover) {
+	.kl-sticker--you:hover img {
+		rotate: -10deg;
+	}
+}
+.kl-sticker--you:focus-visible {
+	outline: 2px solid var(--dh-fg);
+	outline-offset: 4px;
+}
+.kl-doodle {
+	position: absolute;
+	top: -2px;
+	left: calc(50% - 112px);
+	display: flex;
+	align-items: flex-start;
+	gap: 2px;
+	color: var(--dh-fg);
+	font-family: var(--font-display);
+	font-size: 15px;
+	font-weight: 600;
+	pointer-events: none;
+	rotate: -8deg;
+}
+.kl-doodle svg {
+	width: 34px;
+	height: 26px;
+	margin-top: 8px;
+	color: #2f6bff;
+}
+.kl-hero h1 {
+	margin: 0;
+	font-family: var(--font-display);
+	font-size: clamp(36px, 7vw, 60px);
+	font-weight: 650;
+	line-height: 1.17;
+	letter-spacing: -0.03em;
+}
+/* Each sentence stays whole, so a narrow screen breaks between them, never inside one. */
+.kl-hero h1 > span {
+	display: inline-block;
+}
+.kl-hero h1 > span + span {
+	color: var(--dh-faint);
+}
+.kl-marker {
+	position: relative;
+	isolation: isolate;
+	display: inline-flex;
+	align-items: center;
+	gap: 0.12em;
+	margin: 0 0.04em;
+	padding: 0 0.16em 0.04em 0.12em;
+	border: 0;
+	background: none;
+	color: var(--kl-marker-ink);
+	font: inherit;
+	letter-spacing: inherit;
+	vertical-align: baseline;
+	white-space: nowrap;
+	cursor: pointer;
+	overflow: hidden;
+	-webkit-tap-highlight-color: transparent;
+}
+/* An ember swash: warm yellow burning into orange, with a soft glow. */
+.kl-marker::before {
+	content: "";
+	position: absolute;
+	z-index: -1;
+	inset: 0.14em 0 0.02em;
+	border-radius: 0.42em 0.3em 0.46em 0.26em / 0.5em 0.36em 0.44em 0.32em;
+	background: linear-gradient(
+			100deg,
+			var(--kl-marker) 0%,
+			var(--kl-marker) 38%,
+			color-mix(in srgb, var(--kl-marker) 62%, var(--kl-ember)) 78%,
+			color-mix(in srgb, var(--kl-marker) 44%, var(--kl-ember)) 100%
+		)
+		0 0 / 170% 100%;
+	box-shadow:
+		inset 0 -0.06em 0 color-mix(in srgb, var(--kl-ember) 30%, transparent),
+		0 0.06em 0.3em -0.08em color-mix(in srgb, var(--kl-ember) 45%, transparent);
+	rotate: -1.2deg;
+	transition:
+		scale 260ms var(--kl-spring),
+		background-position 520ms var(--kl-ease);
+}
+.kl-marker:nth-of-type(2)::before {
+	rotate: 1deg;
+}
+@media (hover: hover) {
+	.kl-marker:hover::before {
+		scale: 1.03 1.08;
+		background-position: 100% 0;
+	}
+}
+.kl-marker:active::before {
+	scale: 0.97;
+	transition-duration: 110ms;
+}
+.kl-marker:focus-visible {
+	outline: 2px solid var(--dh-fg);
+	outline-offset: 2px;
+	border-radius: 0.3em;
+}
+.kl-marker-icon {
+	flex: none;
+	width: 0.74em;
+	height: 0.74em;
+	object-fit: contain;
+	pointer-events: none;
+	user-select: none;
+	translate: 0 -0.02em;
+	rotate: -6deg;
+	filter: drop-shadow(1.5px 0 0 #fff) drop-shadow(-1.5px 0 0 #fff) drop-shadow(0 1.5px 0 #fff)
+		drop-shadow(0 -1.5px 0 #fff) drop-shadow(0 2px 2px rgb(23 21 15 / 0.2));
+	animation: kl-pop 360ms var(--kl-spring);
+}
+.kl-marker .kl-swap[data-enter] {
+	animation-duration: 220ms;
+}
+.kl-swap-hint {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	margin: 14px 0 0;
+	color: var(--dh-muted);
+	font-size: var(--kl-text-meta);
+}
+.kl-swap-hint svg {
+	width: 22px;
+	height: 18px;
+	color: #2f6bff;
+}
+.kl-hero p.kl-lede {
+	max-width: 32em;
+	margin: 20px auto 0;
+	color: var(--dh-muted);
+	font-size: var(--kl-text-lead);
+	line-height: 1.6;
+	text-wrap: pretty;
+}
+.kl-lede b {
+	color: var(--dh-fg);
+	font-weight: 600;
+}
+@media (max-width: 520px) {
+	.kl-stickers {
+		gap: 5px;
+		height: 96px;
+		margin-bottom: 20px;
+	}
+	.kl-sticker {
+		width: 38px;
+		height: 38px;
+		border-width: 2.5px;
+		border-radius: 11px;
+	}
+	.kl-sticker--you {
+		width: 64px;
+		height: 64px;
+		border-radius: 19px;
+	}
+
+	.kl-doodle {
+		left: calc(50% - 96px);
+	}
 }
 
-@keyframes rise {
-    from {
-        opacity: 0;
-        transform: translateY(8px);
-        filter: blur(3px);
-    }
+/* Narrow screens stack the hero over the composer. Wide ones put them side by side, so you can
+   write without scrolling. Each headline sentence stays on one line there, so swapping a word
+   never changes the hero's height and nudges the composer. */
+.kl-top {
+	max-width: var(--kl-col);
+	margin-inline: auto;
+}
+@media (min-width: 1100px) {
+	.kl-top {
+		display: grid;
+		grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+		align-items: center;
+		gap: clamp(32px, 4vw, 56px);
+		max-width: none;
+		padding: 24px 0 8px;
+	}
+	.kl-top .kl-composer {
+		--kl-dial-w: clamp(150px, 13vw, 172px);
+	}
+	.kl-top .kl-hero {
+		padding: 0;
+		text-align: left;
+	}
+	.kl-top .kl-stickers {
+		justify-content: flex-start;
+		margin-bottom: 20px;
+	}
+	.kl-top .kl-doodle {
+		left: 138px;
+	}
+	.kl-top .kl-hero h1 {
+		font-size: clamp(46px, 4.4vw, 58px);
+	}
+	.kl-top .kl-hero h1 > span {
+		white-space: nowrap;
+	}
+	.kl-top .kl-hero p.kl-lede {
+		margin-left: 0;
+	}
 }
 
-@keyframes glow {
-    50% {
-        opacity: 0.35;
-        transform: scale(0.82);
-    }
+/* ---------- Composer (designs.here prompt box) ---------- */
+
+.kl-composer {
+	--kl-dial-w: 172px;
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto;
+	grid-template-areas:
+		"input dial"
+		"length length";
+	column-gap: var(--kl-gap);
+	font-size: var(--kl-text-lead);
+}
+/* The writing box stretches to the dial's height, with its bar kept at the bottom. */
+.kl-input,
+.kl-drop {
+	display: grid;
+	min-width: 0;
+}
+.kl-input {
+	grid-area: input;
+}
+.kl-composer form.dh-prompt {
+	grid-template-rows: 1fr auto;
+}
+.kl-composer .dh-prompt textarea {
+	caret-color: var(--kl-ember);
+}
+.kl-composer form.dh-prompt {
+	width: 100%;
+}
+.kl-composer .dh-prompt textarea {
+	min-height: 4.5em;
+}
+.kl-drop {
+	border-radius: 1.2em;
+}
+.kl-drop[data-dragging] .dh-prompt {
+	outline: 2px dashed var(--dh-accent);
+	outline-offset: 4px;
+}
+.kl-photo img {
+	width: 1.55em;
+	height: 1.55em;
+	margin-left: -0.5em;
+	border-radius: 999px;
+	object-fit: cover;
+	box-shadow: 0 0 0 1px var(--kl-rule);
+}
+.kl-photo span {
+	max-width: 6em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+.kl-composer .dh-prompt-send {
+	margin-left: auto;
+}
+/* Busy send button: a spinner inside the button instead of the design's orbit ring and stop
+   square. The ring matched the graphite button and read as a lopsided blob, and there is no
+   cancel, so a stop icon promised something the app can't do. */
+.kl-composer .dh-prompt.is-busy .dh-prompt-send::after {
+	content: none;
+}
+.kl-send-spin {
+	display: grid;
+	grid-area: 1 / 1;
+	place-items: center;
+}
+.kl-send-spin .dh-spinner {
+	width: 0.95em;
+	height: 0.95em;
+	color: inherit;
+}
+/* With a photo attached the bar gets crowded, so "Drafts" is kept only for screen readers. */
+.kl-composer .dh-prompt-bar:has(.kl-photo) .kl-setting > label {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
 }
 
-@keyframes sweep {
-    from {
-        translate: -100% 0;
-    }
-    to {
-        translate: 250% 0;
-    }
+.kl-setting {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin-left: 0.3em;
+	color: var(--dh-muted);
+	font-size: var(--kl-text-meta);
+	font-weight: 500;
+}
+.kl-composer .kl-seg [data-slot="segmented-control-item"] {
+	padding: 0 0.8em;
+	box-shadow: none;
+	font-size: inherit;
+}
+.kl-composer .kl-seg [data-slot="segmented-control-item"]:hover {
+	background: transparent;
+}
+.kl-composer .kl-seg [data-slot="segmented-control-item"]:active {
+	scale: 1;
+}
+/* Length: a three-stop slider in a strip under the writing box and the dial. */
+.kl-length {
+	grid-area: length;
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr) auto;
+	grid-template-areas:
+		"label slider word"
+		"note note left";
+	align-items: center;
+	column-gap: 14px;
+	margin-top: var(--kl-gap);
+	padding: 10px 16px 9px;
+	border-radius: 16px;
+	background: var(--dh-raised);
+	box-shadow: var(--kl-lift);
+	font-size: var(--kl-text-ui);
+}
+.kl-length > label {
+	grid-area: label;
+	color: var(--dh-muted);
+	font-weight: 500;
+}
+.kl-length-slider {
+	grid-area: slider;
+}
+.kl-length-slider [data-slot="slider-control"] {
+	display: flex;
+	align-items: center;
+	height: 28px;
+	padding-inline: 9px;
+	cursor: pointer;
+	touch-action: none;
+}
+.kl-length-slider [data-slot="slider-track"] {
+	position: relative;
+	flex: 1;
+	height: 4px;
+	border-radius: 999px;
+	background: var(--dh-well);
+}
+.kl-length-slider [data-slot="slider-indicator"] {
+	position: absolute;
+	height: 100%;
+	border-radius: inherit;
+	background: linear-gradient(90deg, var(--kl-marker), color-mix(in srgb, var(--kl-marker) 50%, var(--kl-ember)));
+}
+.kl-length-tick {
+	position: absolute;
+	top: 50%;
+	left: var(--at);
+	width: 6px;
+	height: 6px;
+	border-radius: 999px;
+	background: color-mix(in srgb, var(--dh-fg) 18%, var(--dh-raised));
+	translate: -50% -50%;
+}
+.kl-length-slider [data-slot="slider-thumb"] {
+	position: absolute;
+	top: 50%;
+	width: 18px;
+	height: 18px;
+	border-radius: 999px;
+	background: var(--dh-raised);
+	box-shadow:
+		0 0 0 1.5px var(--kl-marker-ink),
+		0 2px 4px rgb(23 21 15 / 0.2);
+	transition:
+		inset-inline 220ms var(--kl-spring),
+		scale 150ms var(--kl-ease);
+}
+.kl-length-slider [data-slot="slider-indicator"] {
+	transition: width 220ms var(--kl-spring);
+}
+.kl-length-slider [data-dragging] [data-slot="slider-thumb"],
+.kl-length-slider [data-dragging] [data-slot="slider-indicator"] {
+	transition: none;
+}
+.kl-length-slider [data-slot="slider-thumb"]:active {
+	scale: 1.12;
+}
+.kl-length-slider [data-slot="slider-thumb"]:has(:focus-visible) {
+	outline: 2px solid var(--dh-faint);
+	outline-offset: 3px;
+}
+.kl-length-word {
+	grid-area: word;
+	color: var(--dh-fg);
+	font-weight: 600;
+}
+.kl-length-note {
+	grid-area: note;
+	margin: 2px 0 0;
+	color: var(--dh-muted);
+	font-size: var(--kl-text-meta);
+	line-height: 1.4;
+}
+.kl-left {
+	grid-area: left;
+	align-self: start;
+	margin: 2px 0 0;
+	color: var(--dh-muted);
+	font-size: var(--kl-text-meta);
+	font-variant-numeric: tabular-nums;
+	line-height: 1.4;
+	text-align: end;
+	white-space: nowrap;
+}
+.kl-left:not([data-known]) {
+	visibility: hidden;
+}
+
+/* Segmented control: the designs.here "segmented-control" look, moved onto ui-sdk's parts. */
+.kl-seg {
+	position: relative;
+	isolation: isolate;
+	display: inline-flex;
+	padding: 0.22em;
+	border-radius: 999px;
+	background: var(--dh-well);
+	font-size: var(--kl-text-meta);
+}
+.kl-seg [data-slot="segmented-control-item"] {
+	height: 2em;
+	padding: 0 0.95em;
+	border: 0;
+	border-radius: 999px;
+	background: transparent;
+	color: var(--dh-muted);
+	font: inherit;
+	font-weight: 500;
+	cursor: pointer;
+	transition: color 200ms var(--kl-ease);
+}
+.kl-seg [data-slot="segmented-control-item"][data-checked] {
+	color: var(--dh-fg);
+	font-weight: 600;
+}
+.kl-seg [data-slot="segmented-control-item"]:focus-visible {
+	outline: 2px solid var(--dh-faint);
+	outline-offset: 1px;
+}
+.kl-seg-pill {
+	position: absolute;
+	z-index: -1;
+	top: var(--segmented-control-indicator-top);
+	left: var(--segmented-control-indicator-left);
+	width: var(--segmented-control-indicator-width);
+	height: var(--segmented-control-indicator-height);
+	border-radius: 999px;
+	background: var(--dh-raised);
+	box-shadow:
+		0 0 0 1px var(--kl-rule),
+		0 1px 2px rgb(23 21 15 / 0.1),
+		0 2px 6px -2px rgb(23 21 15 / 0.12);
+	transition:
+		left 380ms cubic-bezier(0.3, 1.25, 0.4, 1),
+		width 380ms cubic-bezier(0.3, 1.25, 0.4, 1);
+}
+.kl-seg-pill:not([data-visible]) {
+	visibility: hidden;
+}
+/* Until the sliding pill has measured itself (server HTML, first frame), fill the chosen item. */
+.kl-seg:not(:has(.kl-seg-pill[data-visible])) [data-slot="segmented-control-item"][data-checked] {
+	background: var(--dh-raised);
+	box-shadow: 0 0 0 1px var(--kl-rule), 0 1px 2px rgb(23 21 15 / 0.1);
+}
+.kl-seg-pill[data-activation-direction="none"] {
+	transition: none;
+}
+
+/* Spice: the Pin UI "Thermal Dial" (src/components/pin), sized to sit beside the composer and
+   recoloured to Sparrow's graphite. The ui-sdk slider under it is visually hidden but focusable. */
+.kl-dial {
+	grid-area: dial;
+	display: grid;
+	place-items: center;
+	align-self: center;
+}
+.kl-dial .pdial {
+	--pdial-w: var(--kl-dial-w);
+	--pdial-font-head: var(--font-display);
+	--pdial-font-body: var(--font-sans);
+}
+/* Daylight tokens keyed on the page's theme class rather than a data-theme attribute, so the
+   server HTML already has the right look and nothing flips when the script arrives. */
+html:not(.dark) .kl-dial .pdial {
+	--pdial-rim-top: rgba(255, 255, 255, 1);
+	--pdial-rim-mid: rgba(255, 255, 255, 0.4);
+	--pdial-ink: #17150f;
+	--pdial-label-top: #17150f;
+	--pdial-label-bot: #48443c;
+	--pdial-lead-1: #17150f;
+	--pdial-main-1: #17150f;
+	--pdial-digit-sep: rgba(255, 255, 255, 0.85);
+	--pdial-wash-op: 0.78;
+	--pdial-hint: rgba(20, 20, 20, 0.5);
+	--pdial-card-top: #ffffff;
+	--pdial-card-mid: #f8f6f1;
+	--pdial-card-bot: #efebe3;
+	--pdial-card-shadow: 0 0 0 1px rgb(23 21 15 / 0.07), 0 1px 2px rgb(23 21 15 / 0.06), 0 30px 50px -30px rgb(23 21 15 / 0.35);
+	--pdial-lead-2: rgb(23 21 15 / 0.62);
+	--pdial-lead-3: rgb(23 21 15 / 0.14);
+	--pdial-main-2: #2b261c;
+}
+html:not(.dark) .kl-dial .pdial__wash {
+	filter: blur(calc(var(--pdial-w) * 0.02)) saturate(0.88) brightness(1.1);
+}
+.kl-dial .pdial__card {
+	opacity: 1;
+}
+.kl-dial .pdial__season {
+	font-weight: 700;
+}
+.kl-dial .pdial__num {
+	font-variant-numeric: tabular-nums;
+}
+.kl-dial-label {
+	position: absolute;
+	top: 8.8%;
+	right: 0;
+	left: 0;
+	color: color-mix(in srgb, var(--pdial-ink) 50%, transparent);
+	font-size: max(10px, calc(var(--pdial-w) * 0.052));
+	font-weight: 600;
+	line-height: 1;
+	letter-spacing: 0.16em;
+	text-align: center;
+	text-indent: 0.16em;
+	text-transform: uppercase;
+	pointer-events: none;
+}
+.kl-dial-slider {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+.kl-dial:has([data-slot="slider-thumb-input"]:focus-visible) .pdial__card {
+	outline: 2px solid var(--dh-faint);
+	outline-offset: 3px;
+}
+
+.kl-dial-note {
+	display: none;
+}
+@media (max-width: 560px) {
+	.kl-composer {
+		--kl-dial-w: 128px;
+		grid-template-columns: auto minmax(0, 1fr);
+		grid-template-areas:
+			"input input"
+			"length length"
+			"dial note";
+	}
+	.kl-dial {
+		margin-top: var(--kl-gap);
+	}
+	.kl-dial-note {
+		display: block;
+		grid-area: note;
+		align-self: center;
+		margin: var(--kl-gap) 0 0;
+		color: var(--dh-muted);
+		font-size: var(--kl-text-ui);
+		line-height: 1.45;
+		text-wrap: pretty;
+	}
+	/* On the small dial the label hits its 10px floor, so it and the spice word move apart. */
+	.kl-dial-label {
+		top: 6.5%;
+	}
+	.kl-dial .pdial__season {
+		top: 18%;
+	}
+}
+
+/* ---------- Results ---------- */
+
+.kl-results {
+	margin-top: var(--kl-section);
+}
+/* Holds the space under the composer while history loads, so the footer never jumps, and
+   lets whatever arrives fade in rather than pop. */
+.kl-stage {
+	min-height: 320px;
+}
+.kl-stage > * {
+	animation: kl-arrive 320ms var(--kl-ease) both;
+}
+@keyframes kl-arrive {
+	from {
+		opacity: 0;
+	}
+}
+.kl-head {
+	display: flex;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 16px;
+	margin-bottom: 16px;
+}
+.kl-head-main {
+	min-width: 0;
+}
+.kl-head h2 {
+	margin: 0;
+	font-family: var(--font-display);
+	font-size: var(--kl-text-title);
+	font-weight: 600;
+	line-height: 1.3;
+	letter-spacing: -0.02em;
+	overflow-wrap: anywhere;
+	text-wrap: pretty;
+}
+/* Optical: the bin's glyph, not its 32px hit area, lines up with the cards' edge and the title's first line. */
+.kl-head > .kl-ghost--icon {
+	margin: -3px -8px 0 0;
+}
+.kl-clamp {
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	line-clamp: 2;
+	overflow: hidden;
+}
+.kl-meta-row {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0 12px;
+	min-height: 28px;
+	margin-top: 2px;
+}
+.kl-meta-row .kl-more {
+	margin-inline: -8px -10px;
+	font-size: var(--kl-text-meta);
+}
+/* Opened in full, a long spark is something to read, not a headline: body size, lighter weight. */
+.kl-head-main[data-open] h2 {
+	font-size: var(--kl-text-lead);
+	font-weight: 500;
+	line-height: 1.45;
+	letter-spacing: -0.01em;
+}
+/* A folded spark is cut by length; on a narrow screen that can still run long, so cap the lines too. */
+.kl-head-main[data-closed] h2 {
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 3;
+	line-clamp: 3;
+	overflow: hidden;
+}
+.kl-meta {
+	margin: 0;
+	color: var(--dh-muted);
+	font-size: var(--kl-text-meta);
+	line-height: 1.4;
+	font-variant-numeric: tabular-nums;
+}
+/* Up to three drafts across on a wide screen and one on a phone. Cards in a row share a height,
+   so their Rewrite and Copy line up. */
+.kl-stack {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+	gap: var(--kl-gap);
+}
+
+/* Folded text: the opening, an ellipsis, and a toggle for the rest. */
+.kl-fold-rest {
+	transition: opacity 240ms var(--kl-ease);
+}
+.kl-fold-rest[data-starting-style] {
+	opacity: 0;
+}
+[data-slot="collapsible"][data-open] .kl-fold-dots {
+	display: none;
+}
+.kl-more {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	height: 28px;
+	padding: 0 10px 0 6px;
+	border: 0;
+	border-radius: 999px;
+	background: transparent;
+	color: var(--dh-muted);
+	font: inherit;
+	font-size: var(--kl-text-ui);
+	font-weight: 500;
+	line-height: 1;
+	white-space: nowrap;
+	cursor: pointer;
+	transition:
+		background 150ms var(--kl-ease),
+		color 150ms var(--kl-ease);
+}
+.kl-more svg {
+	flex: none;
+	width: 16px;
+	height: 16px;
+	transition: rotate 200ms var(--kl-ease);
+}
+.kl-more[data-open] svg {
+	rotate: 180deg;
+}
+.kl-more:focus-visible {
+	outline: 2px solid var(--dh-faint);
+	outline-offset: 1px;
+}
+@media (hover: hover) {
+	.kl-more:hover {
+		background: color-mix(in srgb, var(--dh-fg) 6%, transparent);
+		color: var(--dh-fg);
+	}
+}
+.kl-fit {
+	display: inline-grid;
+	justify-items: start;
+}
+.kl-fit > * {
+	grid-area: 1 / 1;
+}
+.kl-fit > [aria-hidden="true"] {
+	visibility: hidden;
+}
+
+.kl-condensed {
+	margin: 0 0 12px;
+	padding: 10px 14px;
+	border-radius: 14px;
+	background: var(--dh-well);
+	color: var(--dh-muted);
+	font-size: var(--kl-text-ui);
+	line-height: 1.45;
+	text-wrap: pretty;
+}
+.kl-condensed b {
+	color: var(--dh-fg);
+	font-weight: 600;
+}
+.kl-draft-tools {
+	display: inline-flex;
+	flex-wrap: wrap;
+}
+.kl-source {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	margin-bottom: 12px;
+	padding: 8px 14px 8px 8px;
+	border-radius: 14px;
+	background: var(--dh-well);
+	color: var(--dh-muted);
+	font-size: var(--kl-text-ui);
+	line-height: 1.45;
+}
+.kl-source img,
+.kl-source .kl-source-blank {
+	flex: none;
+	width: 46px;
+	height: 46px;
+	border-radius: 10px;
+	object-fit: cover;
+	background: var(--dh-raised);
+}
+.kl-source b {
+	color: var(--dh-fg);
+	font-weight: 600;
+}
+
+.kl-draft {
+	display: flex;
+	flex-direction: column;
+	padding: 14px 16px 10px;
+	border-radius: 16px;
+	background: var(--dh-raised);
+	box-shadow:
+		0 0 0 1px var(--kl-rule),
+		0 1px 3px 0 rgb(23 21 15 / 0.05),
+		0 1px 2px -1px rgb(23 21 15 / 0.05);
+	animation: kl-rise 480ms var(--kl-ease) both;
+	animation-delay: calc(var(--i, 0) * 70ms);
+}
+@keyframes kl-rise {
+	from {
+		opacity: 0;
+		translate: 0 8px;
+		filter: blur(3px);
+	}
+}
+.kl-draft-head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	min-height: 24px;
+	color: var(--dh-muted);
+	font-size: var(--kl-text-meta);
+	font-weight: 500;
+	line-height: 1.4;
+}
+.kl-draft-head .dh-badge {
+	font-size: var(--kl-text-micro);
+	font-variant-numeric: tabular-nums;
+}
+/* Line breaks and blank lines show exactly as they will paste into a post. */
+.kl-draft-text {
+	margin: 8px 0 0;
+	font-size: var(--kl-text-lead);
+	line-height: 1.5;
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+	text-wrap: pretty;
+	transition:
+		opacity 200ms var(--kl-ease),
+		filter 200ms var(--kl-ease);
+}
+.kl-draft[aria-busy="true"] .kl-draft-text {
+	opacity: 0.4;
+	filter: blur(1.5px);
+}
+.kl-draft-body {
+	flex: 1 0 auto;
+}
+.kl-draft-body .kl-more {
+	margin: 6px 0 0 -8px;
+}
+.kl-draft-actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 4px;
+	margin-top: 12px;
+}
+/* Optical: Rewrite has no visible edge, so its label, not its padding, meets the text edge. */
+.kl-draft-actions > :first-child {
+	margin-left: -12px;
+}
+.kl-draft .kl-over {
+	color: #b42318;
+}
+.dark .kl-draft .kl-over {
+	color: #ff8a7a;
+}
+.kl-copy {
+	font-size: var(--kl-text-ui);
+}
+.kl-copy .dh-button {
+	justify-content: center;
+	gap: 0.45em;
+	min-width: 7.2em;
+	height: 2.3em;
+	padding: 0 0.95em;
+}
+.kl-copy .dh-button svg {
+	width: 1em;
+	height: 1em;
+}
+
+.kl-ghost {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.4em;
+	height: 2.3em;
+	padding: 0 0.85em;
+	border: 0;
+	border-radius: 999px;
+	background: var(--dh-raised);
+	color: var(--dh-muted);
+	font: inherit;
+	font-size: var(--kl-text-ui);
+	font-weight: 500;
+	white-space: nowrap;
+	cursor: pointer;
+	box-shadow:
+		0 0 0 1px var(--kl-rule),
+		0 1px 2px 0 rgb(23 21 15 / 0.08);
+	transition:
+		scale 150ms var(--kl-ease),
+		background 150ms var(--kl-ease),
+		color 150ms var(--kl-ease);
+}
+.kl-ghost:active {
+	scale: 0.96;
+}
+.kl-ghost:disabled {
+	cursor: default;
+	opacity: 0.6;
+}
+.kl-ghost[data-pending] {
+	cursor: progress;
+}
+[data-slot="button"]:not([data-pending]) [data-show="pending"],
+[data-slot="button"][data-pending] [data-show="idle"] {
+	display: none;
+}
+[data-show="pending"] {
+	display: inline-grid;
+}
+.kl-ghost:focus-visible {
+	outline: 2px solid var(--dh-faint);
+	outline-offset: 2px;
+}
+.kl-ghost svg {
+	flex: none;
+	width: 1.05em;
+	height: 1.05em;
+}
+.kl-ghost .dh-spinner {
+	width: 0.95em;
+	height: 0.95em;
+	color: inherit;
+}
+/* The spinner sits in a slot as wide as the icon it replaces, so the label beside it stays put. */
+.kl-ghost [data-show="pending"] {
+	width: 1.05em;
+	place-items: center;
+}
+.kl-ghost--plain {
+	background: transparent;
+	box-shadow: none;
+}
+.kl-ghost--icon {
+	flex: none;
+	width: 2.3em;
+	padding: 0;
+}
+.kl-ghost--danger {
+	color: #b42318;
+}
+.dark .kl-ghost--danger {
+	color: #ff8a7a;
+}
+.kl-ghost--quiet-danger {
+	color: var(--dh-faint);
+}
+@media (hover: hover) {
+	.kl-ghost:not(:disabled, [data-pending]):hover {
+		background: color-mix(in srgb, var(--dh-fg) 5%, var(--dh-raised));
+		color: var(--dh-fg);
+	}
+	.kl-ghost--danger:not(:disabled):hover,
+	.kl-ghost--quiet-danger:not(:disabled):hover {
+		color: #b42318;
+	}
+	.dark .kl-ghost--danger:not(:disabled):hover,
+	.dark .kl-ghost--quiet-danger:not(:disabled):hover {
+		color: #ff8a7a;
+	}
+}
+
+.kl-dupe {
+	margin: 8px 0 0;
+	color: var(--dh-muted);
+	font-size: var(--kl-text-meta);
+	line-height: 1.4;
+}
+
+.kl-examples {
+	display: grid;
+	gap: 8px;
+}
+.kl-examples h2 {
+	margin: 0 0 4px;
+	color: var(--dh-fg);
+	font-family: var(--font-display);
+	font-size: var(--kl-text-title);
+	font-weight: 650;
+	line-height: 1.3;
+	letter-spacing: -0.02em;
+}
+.kl-examples-head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	margin-bottom: 4px;
+}
+.kl-examples-head h2 {
+	margin: 0;
+}
+.kl-chips {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+.kl-chip {
+	max-width: 100%;
+	padding: 7px 14px;
+	border: 0;
+	border-radius: 999px;
+	background: var(--dh-well);
+	color: var(--dh-muted);
+	font: inherit;
+	font-size: var(--kl-text-ui);
+	font-weight: 500;
+	line-height: 1.45;
+	text-align: start;
+	cursor: pointer;
+	transition:
+		background 150ms var(--kl-ease),
+		color 150ms var(--kl-ease),
+		scale 150ms var(--kl-ease);
+}
+.kl-chip:active {
+	scale: 0.97;
+}
+.kl-chip:focus-visible {
+	outline: 2px solid var(--dh-faint);
+	outline-offset: 2px;
+}
+@media (hover: hover) {
+	.kl-chip:hover {
+		background: color-mix(in srgb, var(--dh-fg) 9%, var(--dh-well));
+		color: var(--dh-fg);
+	}
+}
+
+.kl-notices {
+	display: grid;
+	gap: 8px;
+	margin-top: var(--kl-gap);
+}
+.kl-notices .dh-notice {
+	font-size: var(--kl-text-ui);
+}
+
+/* ---------- Footer ---------- */
+
+.kl-footer {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	gap: 6px 24px;
+	width: min(var(--kl-wide), 100% - 2 * var(--kl-pad));
+	margin: 0 auto;
+	padding: 20px 0 36px;
+	border-top: 1px solid var(--kl-rule);
+	color: var(--dh-muted);
+	font-size: var(--kl-text-meta);
+	line-height: 1.4;
+}
+.kl-footer p {
+	margin: 0;
+}
+.kl-footer a {
+	color: var(--dh-muted);
+	text-decoration: underline;
+	text-decoration-color: var(--kl-rule);
+	text-underline-offset: 3px;
+}
+@media (hover: hover) {
+	.kl-footer a:hover {
+		color: var(--dh-fg);
+		text-decoration-color: currentColor;
+	}
+}
+
+/* ---------- History drawer ---------- */
+
+.kl-backdrop {
+	position: fixed;
+	inset: 0;
+	background: rgb(23 21 15 / 0.32);
+}
+.kl-drawer {
+	position: fixed;
+	top: 0;
+	right: 0;
+	bottom: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+	width: min(320px, 88vw);
+	padding: 18px 16px 16px;
+	overflow-y: auto;
+	background: var(--dh-bg);
+	color: var(--dh-fg);
+	box-shadow:
+		0 0 0 1px var(--kl-rule),
+		-24px 0 48px -24px rgb(23 21 15 / 0.35);
+	outline: none;
+}
+.kl-drawer-head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+}
+.kl-drawer-head h2 {
+	margin: 0;
+	font-family: var(--font-display);
+	font-size: var(--kl-text-lead);
+	font-weight: 600;
+	letter-spacing: -0.015em;
+}
+.kl-drawer .dh-button {
+	justify-content: center;
+	gap: 0.45em;
+	width: 100%;
+	font-size: var(--kl-text-ui);
+}
+.kl-drawer .dh-button svg {
+	width: 1em;
+	height: 1em;
+}
+/* Past runs: the designs.here "side-nav" look on a ui-sdk listbox. */
+.kl-runs {
+	display: flex;
+	flex-direction: column;
+	color: var(--dh-muted);
+	font-size: var(--kl-text-meta);
+	line-height: 20px;
+	outline: none;
+}
+.kl-runs [data-slot="listbox-group-label"] {
+	padding: 18px 12px 6px;
+	color: var(--dh-faint);
+	font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+	font-size: var(--kl-text-micro);
+	line-height: 16px;
+}
+.kl-runs [data-slot="listbox-group"]:first-child [data-slot="listbox-group-label"] {
+	padding-top: 0;
+}
+.kl-runs [data-slot="listbox-item"] {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	height: 32px;
+	padding: 0 12px;
+	border-radius: 8px;
+	cursor: pointer;
+	transition: color 200ms var(--kl-ease);
+}
+.kl-runs [data-slot="listbox-item"] b {
+	padding: 0 5px;
+	border-radius: 4px;
+	background: color-mix(in srgb, var(--dh-accent) 10%, transparent);
+	color: var(--dh-muted);
+	font-size: 11px;
+	font-weight: 500;
+	line-height: 16px;
+}
+.kl-runs [data-slot="listbox-item"][data-highlighted]:focus-visible {
+	outline: 2px solid var(--dh-faint);
+	outline-offset: 1px;
+}
+.kl-runs [data-slot="listbox-item"][data-selected] {
+	background: linear-gradient(180deg, color-mix(in srgb, var(--dh-accent) 84%, #fff), var(--dh-accent));
+	color: var(--dh-on-accent);
+	box-shadow:
+		inset 0 1px 0 rgb(255 255 255 / 0.3),
+		0 0 0 1px color-mix(in srgb, var(--dh-accent) 78%, #000),
+		0 1px 2px color-mix(in srgb, var(--dh-accent) 40%, transparent);
+}
+.kl-runs [data-slot="listbox-item"][data-selected] b {
+	background: color-mix(in srgb, var(--dh-on-accent) 22%, transparent);
+	color: inherit;
+}
+@media (hover: hover) {
+	.kl-runs [data-slot="listbox-item"]:not([data-selected]):hover {
+		color: var(--dh-fg);
+		background: color-mix(in srgb, var(--dh-fg) 5%, transparent);
+	}
+}
+@media (pointer: coarse) {
+	.kl-runs [data-slot="listbox-item"] {
+		height: 44px;
+	}
+	.kl-runs {
+		font-size: var(--kl-text-body);
+	}
+}
+
+.kl-backdrop--alert {
+	background: rgb(23 21 15 / 0.4);
+}
+.kl-alert {
+	position: fixed;
+	top: 50%;
+	left: 50%;
+	width: min(380px, calc(100vw - 32px));
+	padding: 20px;
+	border-radius: 16px;
+	background: var(--dh-raised);
+	color: var(--dh-fg);
+	box-shadow:
+		0 0 0 1px var(--kl-rule),
+		0 24px 48px -16px rgb(23 21 15 / 0.35);
+	translate: -50% -50%;
+	outline: none;
+	transition:
+		opacity 160ms var(--kl-ease),
+		scale 160ms var(--kl-ease);
+}
+.kl-alert[data-starting-style],
+.kl-alert[data-ending-style] {
+	opacity: 0;
+	scale: 0.96;
+}
+.kl-alert h2 {
+	margin: 0 0 6px;
+	font-family: var(--font-display);
+	font-size: var(--kl-text-lead);
+	font-weight: 600;
+	letter-spacing: -0.015em;
+}
+.kl-alert p {
+	margin: 0;
+	color: var(--dh-muted);
+	font-size: var(--kl-text-ui);
+	line-height: 1.5;
+}
+.kl-alert-actions {
+	display: flex;
+	justify-content: flex-end;
+	gap: 8px;
+	margin-top: 18px;
+}
+.kl-alert .dh-button {
+	width: auto;
+	height: 2.3em;
+	font-size: var(--kl-text-ui);
+}
+.kl-button-danger {
+	--dh-accent: #b42318;
+	--dh-on-accent: #fff;
+}
+.kl-button-danger[data-pending] {
+	cursor: progress;
+	opacity: 0.8;
+}
+
+.kl-tip {
+	z-index: 50;
+	padding: 4px 8px;
+	border-radius: 6px;
+	background: var(--dh-fg);
+	color: var(--dh-bg);
+	font-size: var(--kl-text-micro);
+	font-weight: 500;
+	line-height: 16px;
+	box-shadow: 0 4px 12px -4px rgb(23 21 15 / 0.3);
+	transition: opacity 120ms var(--kl-ease);
+}
+.kl-tip[data-starting-style],
+.kl-tip[data-ending-style] {
+	opacity: 0;
+}
+.kl-drawer-empty {
+	margin: 8px 12px;
+	color: var(--dh-faint);
+	font-size: var(--kl-text-ui);
+}
+.kl-drawer-foot {
+	margin-top: auto;
+	padding-top: 8px;
+}
+
+@media (max-width: 520px) {
+	.kl-app {
+		--kl-pad: 16px;
+		--kl-section: 40px;
+		--kl-text-title: 18px;
+	}
+	.kl-nav {
+		padding-block: 14px;
+	}
+	.kl-main {
+		padding-top: 4px;
+		padding-bottom: 80px;
+	}
+	.kl-hero {
+		padding: 20px 0 28px;
+	}
+	.kl-draft-text {
+		font-size: var(--kl-text-body);
+	}
 }
 
 @media (prefers-reduced-motion: reduce) {
-    *,
-    *::before,
-    *::after {
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
-        scroll-behavior: auto !important;
-    }
+	.kl-draft {
+		animation: none;
+	}
+	.kl-draft-text {
+		transition: none;
+	}
+}
+
+/* ---------- Touch and feel (after vibrant.design) ---------- */
+
+/* Push buttons: a lit surface that lifts a pixel on hover, presses down on click and springs
+   back. Doubled classes beat the designs.here button, whose stylesheet may load after this one. */
+.dh-button.dh-button,
+.kl-composer .dh-prompt .dh-prompt-send:not(:disabled) {
+	--kl-face: var(--dh-accent);
+	background: linear-gradient(180deg, color-mix(in srgb, var(--kl-face) 86%, #fff), var(--kl-face));
+	box-shadow:
+		0 0 0 1px color-mix(in srgb, var(--kl-face) 80%, #000),
+		inset 0 1px 0 rgb(255 255 255 / 0.18),
+		inset 0 -3px 6px -3px var(--kl-shade),
+		0 1px 1px 0 rgb(23 21 15 / 0.1),
+		0 2px 4px 0 rgb(23 21 15 / 0.1),
+		0 8px 18px -8px rgb(23 21 15 / 0.35);
+	transition:
+		translate 190ms var(--kl-spring),
+		box-shadow 190ms var(--kl-spring),
+		filter 150ms var(--kl-ease);
+}
+.kl-composer .dh-prompt .dh-prompt-send:not(:disabled) {
+	--kl-face: var(--ink);
+}
+.kl-ghost.kl-ghost:not(.kl-ghost--plain) {
+	background: linear-gradient(180deg, var(--dh-raised), color-mix(in srgb, var(--dh-fg) 3%, var(--dh-raised)));
+	box-shadow:
+		0 0 0 1px var(--kl-rule),
+		inset 0 1px 0 rgb(255 255 255 / 0.5),
+		inset 0 -2px 4px -2px rgb(23 21 15 / 0.08),
+		0 1px 2px 0 rgb(23 21 15 / 0.08),
+		0 4px 10px -6px rgb(23 21 15 / 0.2);
+	transition:
+		translate 190ms var(--kl-spring),
+		box-shadow 190ms var(--kl-spring),
+		color 150ms var(--kl-ease);
+}
+.dark .kl-ghost.kl-ghost:not(.kl-ghost--plain) {
+	box-shadow:
+		0 0 0 1px var(--kl-rule),
+		inset 0 1px 0 rgb(255 255 255 / 0.06),
+		0 1px 2px 0 rgb(23 21 15 / 0.4);
+}
+.dh-button.dh-button:active,
+.kl-composer .dh-prompt .dh-prompt-send:not(:disabled):active,
+.kl-ghost.kl-ghost:not(.kl-ghost--plain):active {
+	transform: none;
+	scale: 1;
+	translate: 0 1px;
+	transition-duration: 110ms;
+	transition-timing-function: var(--kl-press);
+}
+@media (hover: hover) {
+	.dh-button.dh-button:not(:disabled, [data-pending]):hover,
+	.kl-composer .dh-prompt .dh-prompt-send:not(:disabled):hover,
+	.kl-ghost.kl-ghost:not(.kl-ghost--plain, :disabled, [data-pending]):hover {
+		translate: 0 -1px;
+		opacity: 1;
+	}
+	.dh-button.dh-button:not(:disabled, [data-pending]):hover,
+	.kl-composer .dh-prompt .dh-prompt-send:not(:disabled):hover {
+		filter: brightness(1.08);
+	}
+	.dh-button.dh-button:not(:disabled, [data-pending]):hover:active,
+	.kl-composer .dh-prompt .dh-prompt-send:not(:disabled):hover:active,
+	.kl-ghost.kl-ghost:not(.kl-ghost--plain, :disabled, [data-pending]):hover:active {
+		translate: 0 1px;
+	}
+}
+
+/* Soft text swap: a changed label rises 4px out of a slight blur instead of snapping. */
+.kl-swap {
+	display: inline-block;
+}
+.kl-swap[data-enter] {
+	animation: kl-swap 150ms ease-in-out;
+}
+@keyframes kl-swap {
+	from {
+		opacity: 0;
+		translate: 0 4px;
+		filter: blur(2px);
+	}
+}
+
+/* Copy check: the icon gives way to a turning ring, the ring fills with ember, the tick draws. */
+.kl-check {
+	position: relative;
+	display: inline-grid;
+	flex: none;
+	width: 1.05em;
+	height: 1.05em;
+}
+.kl-check > * {
+	grid-area: 1 / 1;
+	width: 100%;
+	height: 100%;
+	transition:
+		opacity 160ms var(--kl-ease),
+		scale 160ms var(--kl-ease),
+		filter 160ms var(--kl-ease);
+}
+.kl-copy .dh-button .kl-check svg {
+	width: 100%;
+	height: 100%;
+}
+.kl-check-ring {
+	border: 1.5px solid color-mix(in srgb, currentColor 22%, transparent);
+	border-top-color: currentColor;
+	border-radius: 50%;
+	opacity: 0;
+	animation: kl-turn 600ms linear infinite;
+	animation-play-state: paused;
+}
+.kl-check-fill {
+	border-radius: 50%;
+	background: var(--kl-ember);
+	opacity: 0;
+	scale: 0.4;
+}
+.kl-check-mark {
+	fill: none;
+	stroke: #fff;
+	stroke-width: 2;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+	stroke-dasharray: 12;
+	stroke-dashoffset: 12;
+}
+.kl-check[data-state="busy"] .kl-check-idle,
+.kl-check[data-state="done"] .kl-check-idle {
+	opacity: 0;
+	scale: 0.5;
+	filter: blur(2px);
+}
+.kl-check[data-state="busy"] .kl-check-ring {
+	opacity: 1;
+	animation-play-state: running;
+}
+.kl-check[data-state="done"] .kl-check-fill {
+	opacity: 1;
+	scale: 1;
+	transition:
+		opacity 120ms var(--kl-ease),
+		scale 320ms var(--kl-spring);
+}
+.kl-check[data-state="done"] .kl-check-mark {
+	stroke-dashoffset: 0;
+	transition: stroke-dashoffset 260ms var(--kl-ease) 110ms;
+}
+@keyframes kl-turn {
+	to {
+		rotate: 1turn;
+	}
+}
+
+/* Writing pill: three breathing dots and an emoji that changes as the batch moves along. */
+.kl-pending {
+	display: grid;
+	justify-items: center;
+	gap: 14px;
+	text-align: center;
+}
+.kl-pending .kl-source {
+	justify-self: stretch;
+	margin: 0;
+	text-align: left;
+}
+.kl-pill {
+	display: inline-flex;
+	align-items: center;
+	gap: 10px;
+	height: 44px;
+	padding: 0 18px 0 8px;
+	border-radius: 999px;
+	background: var(--dh-raised);
+	color: var(--dh-fg);
+	font-size: var(--kl-text-body);
+	font-weight: 500;
+	font-variant-numeric: tabular-nums;
+	box-shadow: var(--kl-lift);
+}
+.kl-pill-emoji {
+	display: grid;
+	place-items: center;
+	width: 30px;
+	height: 30px;
+	border-radius: 50%;
+	background: var(--dh-well);
+	font-size: 17px;
+	line-height: 1;
+	animation: kl-pop 360ms var(--kl-spring);
+}
+@keyframes kl-pop {
+	from {
+		opacity: 0;
+		scale: 0.5;
+		filter: blur(3px);
+	}
+}
+.kl-pill-dots {
+	display: inline-flex;
+	gap: 4px;
+}
+.kl-pill-dots i {
+	width: 6px;
+	height: 6px;
+	border-radius: 50%;
+	background: var(--dh-faint);
+	animation: kl-breathe 1.15s ease-in-out infinite;
+}
+.kl-pill-dots i:nth-child(2) {
+	animation-delay: 140ms;
+}
+.kl-pill-dots i:nth-child(3) {
+	animation-delay: 280ms;
+}
+@keyframes kl-breathe {
+	0%,
+	60%,
+	100% {
+		opacity: 0.35;
+		translate: 0 0;
+	}
+	30% {
+		opacity: 1;
+		translate: 0 -2px;
+	}
+}
+.kl-pending-spark {
+	max-width: 32em;
+	margin: 0;
+	color: var(--dh-muted);
+	font-size: var(--kl-text-ui);
+	line-height: 1.45;
+	text-wrap: pretty;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.dh-button.dh-button,
+	.kl-composer .dh-prompt .dh-prompt-send:not(:disabled),
+	.kl-ghost.kl-ghost:not(.kl-ghost--plain) {
+		transition-duration: 0s;
+	}
+	.kl-swap[data-enter],
+	.kl-stage > *,
+	.kl-sticker,
+	.kl-pill-emoji,
+	.kl-pill-dots i,
+	.kl-check-ring {
+		animation: none;
+	}
+	.kl-check > *,
+	.kl-check[data-state] > *,
+	.kl-fold-rest,
+	.kl-more svg {
+		transition: none;
+	}
 }

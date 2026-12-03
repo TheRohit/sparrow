@@ -9,10 +9,8 @@ export async function encodeImage(file: File): Promise<{ data: string; mime: str
   canvas.getContext('2d')?.drawImage(bitmap, 0, 0, canvas.width, canvas.height)
   bitmap.close()
 
-  const blob = await new Promise<Blob | null>((resolve) =>
-    canvas.toBlob(resolve, 'image/webp', 0.86),
-  )
-  if (!blob) throw new Error('Could not read that image.')
+  const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, 'image/webp', 0.86))
+  if (!blob) throw new Error('Couldn’t open that photo. Try another one.')
   const mime = blob.type === 'image/webp' ? 'image/webp' : 'image/png'
   const bytes = new Uint8Array(await blob.arrayBuffer())
   let bin = ''
