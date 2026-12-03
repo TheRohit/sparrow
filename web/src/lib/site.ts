@@ -14,6 +14,8 @@ export const SITE = {
   },
   author: { name: 'TheRohit', url: 'https://github.com/TheRohit' },
   themeColor: { light: '#fbfaf7', dark: '#15130f' },
+  /* Cloudflare Web Analytics, cookieless. The token is public: every page view sends it. */
+  analyticsToken: '6ad9a2f0941e4f198233a9b1bc31185c',
 } as const
 
 export const absolute = (path: string) => new URL(path, SITE.url).href
