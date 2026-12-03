@@ -1368,6 +1368,7 @@ html:not(.dark) .kl-dial .pdial__wash {
 	color: var(--dh-muted);
 	text-decoration: underline;
 	text-decoration-color: var(--kl-rule);
+	text-decoration: underline;
 	text-underline-offset: 3px;
 }
 @media (hover: hover) {
@@ -1892,4 +1893,26 @@ html:not(.dark) .kl-dial .pdial__wash {
 }
 .kl-draft-head .kl-draft-image {
 	margin-block: -4px;
+}
+
+/* 404: one line and a way home. */
+.kl-404 {
+	display: grid;
+	place-content: center;
+	gap: 8px;
+	padding: var(--kl-pad);
+	text-align: center;
+}
+.kl-404 h1 {
+	margin: 0;
+	font-family: var(--font-display);
+	font-size: 40px;
+	font-weight: 650;
+	letter-spacing: -0.03em;
+}
+.kl-404 a {
+	color: var(--dh-fg);
+	font-size: var(--kl-text-lead);
+	text-decoration: underline;
+	text-underline-offset: 3px;
 }

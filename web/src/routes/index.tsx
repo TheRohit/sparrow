@@ -9,10 +9,11 @@ import { HistoryDrawer } from '@/components/history'
 import { messageOf } from '@/lib/format'
 import { encodeImage } from '@/lib/image'
 import { leftNow } from '@/lib/quota'
+import { homeHead } from '@/lib/seo'
 import type { TweetAgentState } from '@/lib/types'
 import { useConnected, useTweetAgent } from '@/lib/use-tweet-agent'
 
-export const Route = createFileRoute('/')({ component: Home })
+export const Route = createFileRoute('/')({ head: homeHead, component: Home })
 
 function Home() {
   return (
