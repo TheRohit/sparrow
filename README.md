@@ -97,7 +97,7 @@ To rebuild the tokenizer data, run this from the repo root. It needs the `.venv`
 
 - Writer model and the original voice gate: [poseljacob/Inkling-2-Mini-tweet-v5](https://huggingface.co/poseljacob/Inkling-2-Mini-tweet-v5) (MIT), on Thinking Machines' Inkling 2 Mini.
 - Tokenizer data: [tml-renderers](https://tinker-docs.thinkingmachines.ai/cookbook/inkling/tml-renderers/), © Thinking Machines Lab, Apache-2.0. The backtracking BPE follows GitHub's [`bpe` crate](https://github.com/github/rust-gems/tree/main/crates/bpe) (MIT).
-- Type: [Gabarito](https://fonts.google.com/specimen/Gabarito) and [Geist](https://vercel.com/font), SIL Open Font License.
+- Type: [Allo](https://github.com/joshpuckett/allo) by Josh Puckett, SIL Open Font License.
 - Emoji: [Fluent Emoji](https://github.com/microsoft/fluentui-emoji) by Microsoft, MIT.
 - Components: [ui-sdk](https://ui-sdk.dev).
 - Hero design inspired by Raufan's [The Weekend Project](https://vibrant.design/feed/3778iq5-the-weekend-project-waitlist): the tappable highlighted words and the row of app icons.

@@ -16,11 +16,20 @@
 	font-display: swap;
 }
 
+/* Allo by Josh Puckett, SIL OFL 1.1 (public/fonts/Allo-OFL.txt). Variable: wght 100-900, opsz 9-32, ROND 0-100. Latin subset. */
+@font-face {
+	font-family: "Allo";
+	src: url("/fonts/Allo-latin.woff2") format("woff2");
+	font-weight: 100 900;
+	font-style: oblique 0deg 10deg;
+	font-display: swap;
+}
+
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-	--font-sans: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-	--font-display: "Gabarito", ui-rounded, system-ui, sans-serif;
+	--font-sans: "Allo", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+	--font-display: "Allo", ui-rounded, system-ui, sans-serif;
 	--font-mono: "Geist Mono Variable", ui-monospace, monospace;
 }
 
