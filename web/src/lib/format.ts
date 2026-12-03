@@ -111,5 +111,9 @@ export function duplicatesOf(texts: string[]) {
 }
 
 export function messageOf(error: unknown) {
-  return error instanceof Error ? error.message : String(error)
+  const message = error instanceof Error ? error.message : String(error)
+  // The work keeps going on the server, so the drafts still land in History once they're written.
+  if (/^RPC call to \w+ timed out/.test(message))
+    return 'This one is taking longer than usual. Your drafts will show up in History when they’re ready.'
+  return message
 }

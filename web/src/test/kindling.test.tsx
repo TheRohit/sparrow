@@ -5,7 +5,7 @@ import { describe, expect, test, vi } from 'vitest'
 
 import { ANGLES } from '@/components/chrome'
 import { PendingView, RunView } from '@/components/drafts'
-import { foldPoint, trimToFit } from '@/lib/format'
+import { foldPoint, messageOf, trimToFit } from '@/lib/format'
 import type { Pending, Run } from '@/lib/types'
 
 import { Page, RUNS } from './page'
@@ -701,5 +701,14 @@ describe('before-and-after picture', () => {
   test('every draft offers one', () => {
     render(<RunView run={RUNS[0]} onRewrite={async () => {}} onShorten={async () => {}} onDelete={async () => {}} />)
     expect(screen.getAllByRole('button', { name: 'Save a before-and-after picture' })).toHaveLength(2)
+  })
+})
+
+describe('error messages', () => {
+  test('a slow write reads as plain words, not the SDK timeout', () => {
+    expect(messageOf(new Error('RPC call to generate timed out after 180000ms'))).toBe(
+      'This one is taking longer than usual. Your drafts will show up in History when they’re ready.',
+    )
+    expect(messageOf(new Error('That’s all 10 for today.'))).toBe('That’s all 10 for today.')
   })
 })
