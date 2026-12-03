@@ -272,11 +272,13 @@ function TurnsLeft({ allowance }: { allowance?: Allowance }) {
   const left = allowance ? leftNow(allowance, now) : undefined
   return (
     <p className="kl-left" data-known={left !== undefined || undefined} aria-live="polite">
-      {left === undefined
-        ? '10 left today'
-        : left > 0
-          ? `${left} left today`
-          : `None left today · more ${untilReset(allowance as Allowance, now)}`}
+      <Swap>
+        {left === undefined
+          ? '10 left today'
+          : left > 0
+            ? `${left} left today`
+            : `None left today · more ${untilReset(allowance as Allowance, now)}`}
+      </Swap>
     </p>
   )
 }

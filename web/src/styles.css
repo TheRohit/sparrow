@@ -539,6 +539,12 @@ html:not(.dark) .kl-when-dark {
 	outline: 2px dashed var(--dh-accent);
 	outline-offset: 4px;
 }
+.kl-photo {
+	@starting-style {
+		opacity: 0;
+		scale: 0.95;
+	}
+}
 .kl-photo img {
 	width: 1.55em;
 	height: 1.55em;
@@ -1084,8 +1090,8 @@ html:not(.dark) .kl-dial .pdial__wash {
 		0 0 0 1px var(--kl-rule),
 		0 1px 3px 0 rgb(23 21 15 / 0.05),
 		0 1px 2px -1px rgb(23 21 15 / 0.05);
-	animation: kl-rise 480ms var(--kl-ease) both;
-	animation-delay: calc(var(--i, 0) * 70ms);
+	animation: kl-rise 360ms var(--kl-ease) both;
+	animation-delay: calc(var(--i, 0) * 50ms);
 }
 @keyframes kl-rise {
 	from {
@@ -1331,6 +1337,13 @@ html:not(.dark) .kl-dial .pdial__wash {
 }
 .kl-notices .dh-notice {
 	font-size: var(--kl-text-ui);
+	transition:
+		opacity 200ms var(--kl-ease),
+		translate 200ms var(--kl-ease);
+	@starting-style {
+		opacity: 0;
+		translate: 0 -4px;
+	}
 }
 
 /* ---------- Footer ---------- */
@@ -1551,11 +1564,19 @@ html:not(.dark) .kl-dial .pdial__wash {
 	font-weight: 500;
 	line-height: 16px;
 	box-shadow: 0 4px 12px -4px rgb(23 21 15 / 0.3);
-	transition: opacity 120ms var(--kl-ease);
+	transform-origin: var(--transform-origin);
+	transition:
+		opacity 125ms var(--kl-ease),
+		scale 125ms var(--kl-ease);
 }
 .kl-tip[data-starting-style],
 .kl-tip[data-ending-style] {
 	opacity: 0;
+	scale: 0.97;
+}
+/* The next tooltip along a row opens at once, so the row reads as one tooltip following the pointer. */
+.kl-tip[data-instant] {
+	transition-duration: 0ms;
 }
 .kl-drawer-empty {
 	margin: 8px 12px;
@@ -1594,6 +1615,15 @@ html:not(.dark) .kl-dial .pdial__wash {
 	}
 	.kl-draft-text {
 		transition: none;
+	}
+	.kl-tip[data-starting-style],
+	.kl-tip[data-ending-style],
+	.kl-photo {
+		scale: 1;
+	}
+	.kl-notices .dh-notice {
+		translate: none;
+		transition: opacity 200ms var(--kl-ease);
 	}
 }
 
@@ -1792,7 +1822,7 @@ html:not(.dark) .kl-dial .pdial__wash {
 @keyframes kl-pop {
 	from {
 		opacity: 0;
-		scale: 0.5;
+		scale: 0.85;
 		filter: blur(3px);
 	}
 }
@@ -1854,6 +1884,15 @@ html:not(.dark) .kl-dial .pdial__wash {
 	.kl-more svg {
 		transition: none;
 	}
+}
+
+.kl-draft-meta {
+	display: inline-flex;
+	align-items: center;
+	gap: 2px;
+}
+.kl-draft-head .kl-draft-image {
+	margin-block: -4px;
 }
 
 /* 404: one line and a way home. */

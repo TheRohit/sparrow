@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest'
 
-import { allowanceOf, giveBack, leftNow, networkOf, spend, untilReset } from '@/lib/quota'
+import { addTokens, allowanceOf, costOf, giveBack, leftNow, networkOf, spend, untilReset } from '@/lib/quota'
 
 const noon = Date.UTC(2026, 11, 3, 12)
 const tomorrow = Date.UTC(2026, 11, 4, 0, 30)
@@ -50,5 +50,18 @@ describe('counting visitors', () => {
     expect(networkOf('2001:0DB8:abcd:0012:ffff::1')).toBe('2001:db8:abcd:12::/64')
     expect(networkOf('2001:db8::1')).toBe('2001:db8:0:0::/64')
     expect(networkOf('::1')).toBe('0:0:0:0::/64')
+  })
+})
+
+describe('writing budget', () => {
+  test('prices writer tokens at Tinker rates', () => {
+    expect(costOf(undefined)).toBe(0)
+    expect(costOf({ prefill: 1_000_000, sample: 1_000_000 })).toBeCloseTo(0.65)
+    expect(costOf({ prefill: 185, sample: 30 })).toBeCloseTo(0.00004275)
+  })
+
+  test('adds up across calls', () => {
+    const tokens = addTokens(addTokens(undefined, 185, 30), 190, 40)
+    expect(tokens).toEqual({ prefill: 375, sample: 70 })
   })
 })

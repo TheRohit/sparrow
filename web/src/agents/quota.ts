@@ -1,6 +1,6 @@
 import { DurableObject } from 'cloudflare:workers'
 
-import { allowanceOf, giveBack, spend, type Usage } from '#/lib/quota'
+import { addTokens, allowanceOf, costOf, giveBack, spend, type Tokens, type Usage } from '#/lib/quota'
 
 /** One per visitor (a hash of their IP) plus one for everyone, counting writes per UTC day. Storage calls hold the input
     gate, so two writes from the same visitor can't both slip past the limit. */
@@ -19,5 +19,15 @@ export class Quota extends DurableObject<Env> {
 
   async peek(now: number) {
     return allowanceOf(await this.ctx.storage.get<Usage>('usage'), now)
+  }
+
+  /** Adds writer tokens to the running total. Only the everyone counter keeps one. */
+  async record(prefill: number, sample: number) {
+    await this.ctx.storage.put('tokens', addTokens(await this.ctx.storage.get<Tokens>('tokens'), prefill, sample))
+  }
+
+  /** Dollars spent on the writer since launch. */
+  async spent() {
+    return costOf(await this.ctx.storage.get<Tokens>('tokens'))
   }
 }

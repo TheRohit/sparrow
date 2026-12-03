@@ -1,5 +1,20 @@
 export const DAILY_LIMIT = 10
 
+/* What Tinker charges for the writer (Inkling 2 Mini), in dollars per million tokens. Captions and condensing
+   use the free tier, so only writer tokens count toward the budget. */
+export const WRITER_PRICE = { prefill: 0.15, sample: 0.5 }
+
+export type Tokens = { prefill: number; sample: number }
+
+export function addTokens(tokens: Tokens | undefined, prefill: number, sample: number): Tokens {
+  return { prefill: (tokens?.prefill ?? 0) + prefill, sample: (tokens?.sample ?? 0) + sample }
+}
+
+export function costOf(tokens: Tokens | undefined) {
+  if (!tokens) return 0
+  return (tokens.prefill * WRITER_PRICE.prefill + tokens.sample * WRITER_PRICE.sample) / 1_000_000
+}
+
 export type Usage = { day: string; used: number }
 export type Allowance = { left: number; limit: number; resetsAt: number }
 

@@ -346,8 +346,17 @@ function Marker({ icon, word, onNext }: { icon: string; word: string; onNext: ()
 export function Footer() {
   return (
     <footer className="kl-footer">
-      <p>Sparrow never posts for you. Copy a draft, paste it anywhere.</p>
-      <p>Trained on real tweets.</p>
+      <p>
+        Model used:{' '}
+        <a href="https://huggingface.co/poseljacob/Inkling-2-Mini-tweet-v5" target="_blank" rel="noreferrer">
+          Inkling-2-Mini-tweet-v5
+        </a>
+      </p>
+      <p>
+        <a href="https://github.com/TheRohit/sparrow" target="_blank" rel="noreferrer">
+          Open source on GitHub
+        </a>
+      </p>
     </footer>
   )
 }
