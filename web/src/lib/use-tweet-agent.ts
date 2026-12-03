@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react'
 import type { TweetAgent } from '#/agents/tweet-agent'
 import type { TweetAgentState } from './types'
 
+const WRITE_WAIT_MS = 180_000
 const KEY = 'kindling:session'
 const LEGACY_KEY = 'tweetsmith:session'
 
@@ -24,7 +25,8 @@ function sessionId() {
 
 export function useTweetAgent() {
   const [name] = useState(sessionId)
-  return useAgent<TweetAgent, TweetAgentState>({ agent: 'TweetAgent', name })
+  // A long note or a photo means extra model calls before the drafts, which can outlast the SDK's 30 s default.
+  return useAgent<TweetAgent, TweetAgentState>({ agent: 'TweetAgent', name, defaultCallTimeout: WRITE_WAIT_MS })
 }
 
 type Socket = Pick<WebSocket, 'addEventListener' | 'removeEventListener'> & { readyState: number }
