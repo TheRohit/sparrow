@@ -24,6 +24,8 @@ export default {
         headers: {
           'content-type': photo.mime,
           'cache-control': 'private, max-age=31536000, immutable',
+          // Private user photos: never in search results, even if a link leaks.
+          'x-robots-tag': 'noindex, noimageindex',
           'x-content-type-options': 'nosniff',
           'content-security-policy': "default-src 'none'; sandbox",
         },

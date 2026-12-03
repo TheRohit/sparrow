@@ -1,5 +1,6 @@
 import { createRootRoute, HeadContent, Scripts } from '@tanstack/react-router'
 
+import { SITE } from '@/lib/site'
 import { themeScript } from '@/lib/theme'
 import appCss from '../styles.css?url'
 
@@ -8,12 +9,7 @@ export const Route = createRootRoute({
     meta: [
       { charSet: 'utf-8' },
       { name: 'viewport', content: 'width=device-width, initial-scale=1' },
-      { title: 'Sparrow' },
-      {
-        name: 'description',
-        content:
-          'Rough thought in, real tweet out. Turn half a thought or a photo into tweet drafts that sound like you on a good day.',
-      },
+      { name: 'color-scheme', content: 'light dark' },
     ],
     links: [
       { rel: 'preload', href: '/fonts/Gabarito-latin.woff2', as: 'font', type: 'font/woff2', crossOrigin: 'anonymous' },
@@ -25,6 +21,7 @@ export const Route = createRootRoute({
     ],
   }),
   shellComponent: RootDocument,
+  notFoundComponent: NotFound,
 })
 
 function RootDocument({ children }: { children: React.ReactNode }) {
@@ -33,6 +30,9 @@ function RootDocument({ children }: { children: React.ReactNode }) {
       <head>
         {/* biome-ignore lint/security/noDangerouslySetInnerHtml: sets the theme class before paint to avoid a flash. */}
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        {/* Here, not in head(): HeadContent keeps one meta per name, and theme-color needs two. */}
+        <meta name="theme-color" content={SITE.themeColor.light} media="(prefers-color-scheme: light)" />
+        <meta name="theme-color" content={SITE.themeColor.dark} media="(prefers-color-scheme: dark)" />
         <HeadContent />
       </head>
       <body>
@@ -40,5 +40,19 @@ function RootDocument({ children }: { children: React.ReactNode }) {
         <Scripts />
       </body>
     </html>
+  )
+}
+
+/* Unknown paths answer 404 and stay out of the index, so they never count as duplicates of the home page. */
+function NotFound() {
+  return (
+    <main className="kl-app kl-404">
+      <title>{`Page not found · ${SITE.name}`}</title>
+      <meta name="robots" content="noindex" />
+      <h1>Nothing here.</h1>
+      <p>
+        <a href="/">Back to Sparrow</a>
+      </p>
+    </main>
   )
 }
