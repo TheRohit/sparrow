@@ -6,7 +6,7 @@
 </p>
 
 <p align="center"><b>Rough thought in. Real tweet out.</b><br>
-<a href="https://sparrow.rohitmeshram000.workers.dev">sparrow.rohitmeshram000.workers.dev</a></p>
+<a href="https://sparrow.rohitm.dev">sparrow.rohitm.dev</a></p>
 
 ![Sparrow writing three drafts from one line about an onboarding launch](docs/screenshot.png)
 
