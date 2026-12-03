@@ -1,0 +1,228 @@
+@layer ui-sdk;
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/geist-mono";
+
+/* Allo by Josh Puckett, SIL OFL 1.1 (public/fonts/Allo-OFL.txt). Variable: wght 100-900, opsz 9-32, ROND 0-100. Latin subset. */
+@font-face {
+    font-family: "Allo";
+    src: url("/fonts/Allo-latin.woff2") format("woff2-variations"), url("/fonts/Allo-latin.woff2") format("woff2");
+    font-weight: 100 900;
+    font-style: oblique 0deg 10deg;
+    font-display: swap;
+}
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+    --font-sans: 'Allo', ui-sans-serif, system-ui, sans-serif;
+    --font-serif: var(--font-sans);
+    --font-mono: 'Geist Mono Variable', ui-monospace, monospace;
+    --font-heading: var(--font-sans);
+    --color-ember: var(--ember);
+    --color-ember-ink: var(--ember-ink);
+    --color-bench: var(--bench);
+    --color-rule: var(--rule);
+    --animate-ink: ink 1.6s ease-in-out infinite;
+    --animate-rise: rise 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    --animate-glow: glow 1.8s ease-in-out infinite;
+    --animate-sweep: sweep 1.4s ease-in-out infinite;
+    --color-sidebar-ring: var(--sidebar-ring);
+    --color-sidebar-border: var(--sidebar-border);
+    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+    --color-sidebar-accent: var(--sidebar-accent);
+    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+    --color-sidebar-primary: var(--sidebar-primary);
+    --color-sidebar-foreground: var(--sidebar-foreground);
+    --color-sidebar: var(--sidebar);
+    --color-chart-5: var(--chart-5);
+    --color-chart-4: var(--chart-4);
+    --color-chart-3: var(--chart-3);
+    --color-chart-2: var(--chart-2);
+    --color-chart-1: var(--chart-1);
+    --color-ring: var(--ring);
+    --color-input: var(--input);
+    --color-border: var(--border);
+    --color-destructive: var(--destructive);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-accent: var(--accent);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-muted: var(--muted);
+    --color-secondary-foreground: var(--secondary-foreground);
+    --color-secondary: var(--secondary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-primary: var(--primary);
+    --color-popover-foreground: var(--popover-foreground);
+    --color-popover: var(--popover);
+    --color-card-foreground: var(--card-foreground);
+    --color-card: var(--card);
+    --color-foreground: var(--foreground);
+    --color-background: var(--background);
+    --radius-sm: calc(var(--radius) * 0.6);
+    --radius-md: calc(var(--radius) * 0.8);
+    --radius-lg: var(--radius);
+    --radius-xl: calc(var(--radius) * 1.4);
+    --radius-2xl: calc(var(--radius) * 1.8);
+    --radius-3xl: calc(var(--radius) * 2.2);
+    --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+/* Paper, ink and one ember. Neutrals carry a little warmth so the page reads as stock, not screen. */
+:root {
+    --background: oklch(0.985 0.005 85);
+    --bench: oklch(0.955 0.009 82);
+    --foreground: oklch(0.2 0.012 60);
+    --card: oklch(0.995 0.003 85);
+    --card-foreground: oklch(0.2 0.012 60);
+    --popover: oklch(0.995 0.003 85);
+    --popover-foreground: oklch(0.2 0.012 60);
+    --primary: oklch(0.22 0.012 60);
+    --primary-foreground: oklch(0.975 0.008 85);
+    --secondary: oklch(0.93 0.01 82);
+    --secondary-foreground: oklch(0.22 0.012 60);
+    --muted: oklch(0.93 0.01 82);
+    --muted-foreground: oklch(0.44 0.015 60);
+    --accent: oklch(0.93 0.01 82);
+    --accent-foreground: oklch(0.22 0.012 60);
+    --destructive: oklch(0.52 0.21 27);
+    --border: oklch(0.86 0.012 80);
+    --rule: oklch(0.2 0.012 60 / 14%);
+    --input: oklch(0.62 0.015 70);
+    --ring: oklch(0.6 0.2 38);
+    --ember: oklch(0.62 0.2 38);
+    --ember-ink: oklch(0.5 0.18 36);
+    --chart-1: oklch(0.87 0 0);
+    --chart-2: oklch(0.556 0 0);
+    --chart-3: oklch(0.439 0 0);
+    --chart-4: oklch(0.371 0 0);
+    --chart-5: oklch(0.269 0 0);
+    --radius: 0.5rem;
+    --sidebar: var(--bench);
+    --sidebar-foreground: var(--foreground);
+    --sidebar-primary: var(--primary);
+    --sidebar-primary-foreground: var(--primary-foreground);
+    --sidebar-accent: var(--accent);
+    --sidebar-accent-foreground: var(--accent-foreground);
+    --sidebar-border: var(--border);
+    --sidebar-ring: var(--ring);
+}
+
+.dark {
+    --background: oklch(0.185 0.006 60);
+    --bench: oklch(0.155 0.006 60);
+    --foreground: oklch(0.93 0.012 85);
+    --card: oklch(0.215 0.007 60);
+    --card-foreground: oklch(0.93 0.012 85);
+    --popover: oklch(0.235 0.008 60);
+    --popover-foreground: oklch(0.93 0.012 85);
+    --primary: oklch(0.93 0.012 85);
+    --primary-foreground: oklch(0.2 0.012 60);
+    --secondary: oklch(0.27 0.008 60);
+    --secondary-foreground: oklch(0.93 0.012 85);
+    --muted: oklch(0.27 0.008 60);
+    --muted-foreground: oklch(0.72 0.014 80);
+    --accent: oklch(0.27 0.008 60);
+    --accent-foreground: oklch(0.93 0.012 85);
+    --destructive: oklch(0.72 0.18 24);
+    --border: oklch(0.93 0.012 85 / 13%);
+    --rule: oklch(0.93 0.012 85 / 13%);
+    --input: oklch(0.93 0.012 85 / 38%);
+    --ring: oklch(0.72 0.17 45);
+    --ember: oklch(0.7 0.18 42);
+    --ember-ink: oklch(0.78 0.15 50);
+}
+
+@layer base {
+    * {
+        @apply border-border outline-ring/50;
+    }
+    html {
+        @apply font-sans;
+        -webkit-text-size-adjust: 100%;
+    }
+    body {
+        @apply bg-background text-foreground;
+        font-optical-sizing: auto;
+    }
+    button:not(:disabled),
+    [role="button"]:not(:disabled) {
+        cursor: pointer;
+    }
+    ::selection {
+        background: color-mix(in oklch, var(--ember) 28%, transparent);
+    }
+}
+
+@utility eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    line-height: 1rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+/* The bench: a cutting-mat dot grid under the composer. */
+@utility bench-grid {
+    background-color: var(--bench);
+    background-image: radial-gradient(color-mix(in oklch, var(--rule) 60%, transparent) 1px, transparent 1px);
+    background-size: 18px 18px;
+    background-position: -1px -1px;
+}
+
+@utility ink-line {
+    height: 0.7em;
+    border-radius: 2px;
+    background: linear-gradient(
+        90deg,
+        var(--muted) 0%,
+        color-mix(in oklch, var(--ember) 30%, var(--muted)) 50%,
+        var(--muted) 100%
+    );
+    background-size: 220% 100%;
+    animation: var(--animate-ink);
+}
+
+@keyframes ink {
+    from {
+        background-position: 110% 0;
+    }
+    to {
+        background-position: -110% 0;
+    }
+}
+
+@keyframes rise {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+        filter: blur(3px);
+    }
+}
+
+@keyframes glow {
+    50% {
+        opacity: 0.35;
+        transform: scale(0.82);
+    }
+}
+
+@keyframes sweep {
+    from {
+        translate: -100% 0;
+    }
+    to {
+        translate: 250% 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}

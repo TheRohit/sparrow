@@ -1,0 +1,20 @@
+# secrets
+.dev.vars*
+.env
+.env.*
+*.local
+
+# python
+.venv/
+__pycache__/
+
+# node / build
+node_modules/
+dist/
+dist-ssr/
+.wrangler/
+.tanstack/
+.output/
+.nitro/
+.vinxi/
+.DS_Store

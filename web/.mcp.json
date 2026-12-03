@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "designs-here": {
+      "type": "http",
+      "url": "https://api.designs.here/mcp"
+    }
+  }
+}
