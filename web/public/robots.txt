@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+# Live writing sessions (WebSocket), not pages.
+Disallow: /agents/
+
+Sitemap: https://sparrow.rohitm.dev/sitemap.xml

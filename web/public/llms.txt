@@ -1,0 +1,13 @@
+# Sparrow
+
+> Sparrow is a free AI tweet writer. Type half a thought, a hot take or a win, or drop in a photo, and get tweet drafts that sound like you on a good day, not like a brand account.
+
+## Key facts
+
+- URL: https://sparrow.rohitm.dev/
+- Free, no sign-up. A daily limit keeps it free.
+- Input: a rough thought (a "spark") or a photo.
+- Output: 1, 3 or 5 drafts, each under 280 characters. Choose a spice level (how bold) and a length.
+- Each draft can be rewritten or shortened, then copied.
+- Sparrow never posts for you. Copy a draft and paste it anywhere.
+- The writer model is trained on real tweets.
