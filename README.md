@@ -42,7 +42,7 @@ spark or photo
 
 | Guard | Value |
 |---|---|
-| Per visitor | 10 actions a day (Write, Rewrite and Shorter each count), keyed by a SHA-256 of the IP, IPv6 per /64 |
+| Per visitor | 50 actions a day (Write, Rewrite and Shorter each count), keyed by a SHA-256 of the IP, IPv6 per /64 |
 | Whole site | `DAILY_LIMIT_ALL` in `web/wrangler.jsonc`, 3,000 a day |
 | Budget | `BUDGET_USD`, $8 in total. Every writer call adds its real token count, priced at Tinker's rates. Once it reaches $8, writing stops |
 | Photos | PNG, JPEG, WebP or GIF, up to 1.5 MB, served with `nosniff` and a sandbox CSP |

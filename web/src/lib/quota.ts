@@ -1,4 +1,4 @@
-export const DAILY_LIMIT = 10
+export const DAILY_LIMIT = 50
 
 /* What Tinker charges for the writer (Inkling 2 Mini), in dollars per million tokens. Captions and condensing
    use the free tier, so only writer tokens count toward the budget. */

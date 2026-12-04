@@ -1,6 +1,16 @@
 import { describe, expect, test } from 'vitest'
 
-import { addTokens, allowanceOf, costOf, giveBack, leftNow, networkOf, spend, untilReset } from '@/lib/quota'
+import {
+  addTokens,
+  allowanceOf,
+  costOf,
+  DAILY_LIMIT,
+  giveBack,
+  leftNow,
+  networkOf,
+  spend,
+  untilReset,
+} from '@/lib/quota'
 
 const noon = Date.UTC(2026, 11, 3, 12)
 const tomorrow = Date.UTC(2026, 11, 4, 0, 30)
@@ -8,19 +18,19 @@ const tomorrow = Date.UTC(2026, 11, 4, 0, 30)
 describe('daily quota', () => {
   test('counts each use and stops at the limit', () => {
     let usage: ReturnType<typeof spend>['usage'] | undefined
-    for (let i = 0; i < 10; i++) {
+    for (let i = 0; i < DAILY_LIMIT; i++) {
       const result = spend(usage, noon)
       expect(result.ok).toBe(true)
-      expect(result.allowance.left).toBe(9 - i)
+      expect(result.allowance.left).toBe(DAILY_LIMIT - 1 - i)
       usage = result.usage
     }
     const blocked = spend(usage, noon)
-    expect(blocked).toMatchObject({ ok: false, usage: { used: 10 }, allowance: { left: 0 } })
+    expect(blocked).toMatchObject({ ok: false, usage: { used: DAILY_LIMIT }, allowance: { left: 0 } })
   })
 
   test('starts fresh at UTC midnight', () => {
-    const full = { day: '2026-12-03', used: 10 }
-    expect(allowanceOf(full, noon)).toEqual({ left: 0, limit: 10, resetsAt: Date.UTC(2026, 11, 4) })
+    const full = { day: '2026-12-03', used: DAILY_LIMIT }
+    expect(allowanceOf(full, noon)).toEqual({ left: 0, limit: DAILY_LIMIT, resetsAt: Date.UTC(2026, 11, 4) })
     expect(spend(full, tomorrow)).toMatchObject({ ok: true, usage: { day: '2026-12-04', used: 1 } })
   })
 
@@ -33,10 +43,10 @@ describe('daily quota', () => {
   })
 
   test('says when more arrive', () => {
-    const allowance = allowanceOf({ day: '2026-12-03', used: 10 }, noon)
+    const allowance = allowanceOf({ day: '2026-12-03', used: DAILY_LIMIT }, noon)
     expect(untilReset(allowance, noon)).toBe('in 12 hours')
     expect(untilReset(allowance, Date.UTC(2026, 11, 3, 23, 20))).toBe('within the hour')
-    expect(leftNow(allowance, tomorrow)).toBe(10)
+    expect(leftNow(allowance, tomorrow)).toBe(DAILY_LIMIT)
   })
 })
 
